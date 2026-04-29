@@ -25,6 +25,11 @@ const posts = await getRecentPosts(locale);
     <section class="post-grid post-grid--stacked">
       {posts.map((post) => (
         <a class="post-card post-card--large" href={post.href}>
+          {post.coverImage && (
+            <div class="post-cover post-cover--large">
+              <img src={post.coverImage} alt={post.title} loading="lazy" />
+            </div>
+          )}
           <p class="post-meta">
             <span>{post.tag}</span>
             <time datetime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time>

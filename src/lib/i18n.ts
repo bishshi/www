@@ -4,6 +4,7 @@ import { defaultLocale, locales, type LocaleCode } from "../data/site";
 export const pagePaths = {
   home: "",
   about: "about",
+  daily: "daily",
   projects: "projects",
   blog: "blog"
 } as const;

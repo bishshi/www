@@ -1,7 +1,7 @@
 ﻿export type LocaleCode = "zh-cn" | "en";
 
 export type QuickLink = {
-  key: "home" | "about" | "projects" | "blog";
+  key: "home" | "about" | "daily" | "projects" | "blog";
   label: string;
 };
 
@@ -25,6 +25,7 @@ export type PostCard = {
   href: string;
   publishedAt: string;
   tag: string;
+  coverImage?: string;
 };
 
 export type SiteCopy = {
@@ -89,6 +90,10 @@ export type SiteCopy = {
     title: string;
     lead: string;
   };
+  daily: {
+    title: string;
+    lead: string;
+  };
   skills: string[];
   focusAreas: FocusArea[];
   projects: Project[];
@@ -118,6 +123,7 @@ const copy: Record<LocaleCode, SiteCopy> = {
     navigation: [
       { key: "home", label: "首页" },
       { key: "about", label: "个人主页" },
+      { key: "daily", label: "日常" },
       { key: "projects", label: "精选项目" },
       { key: "blog", label: "博客" }
     ],
@@ -170,6 +176,10 @@ const copy: Record<LocaleCode, SiteCopy> = {
     blog: {
       title: "博客与随笔",
       lead: "这里已经是适合 RSS 驱动的文章列表结构。等接上你的博客源后，它就会成为个人主页和博客网站之间的桥梁。"
+    },
+    daily: {
+      title: "日常动态",
+      lead: "这里用来放一些更轻量、更即时的记录。相比博客文章，它更像是随手记下来的片段、链接、图片和当下想法。"
     },
     skills: ["前端工程", "TypeScript", "Astro", "系统设计", "开发体验与工具链", "技术写作"],
     focusAreas: [
@@ -278,6 +288,7 @@ const copy: Record<LocaleCode, SiteCopy> = {
     navigation: [
       { key: "home", label: "Home" },
       { key: "about", label: "About" },
+      { key: "daily", label: "Daily" },
       { key: "projects", label: "Projects" },
       { key: "blog", label: "Blog" }
     ],
@@ -332,6 +343,10 @@ const copy: Record<LocaleCode, SiteCopy> = {
     blog: {
       title: "Writing and notes",
       lead: "This page is already structured for RSS-driven article cards. Once your feed is connected, it becomes the bridge between your personal homepage and your main writing site."
+    },
+    daily: {
+      title: "Daily notes",
+      lead: "This page holds lighter and more immediate updates. Compared with blog posts, it works better for quick thoughts, links, images, and small fragments from daily life."
     },
     skills: [
       "Frontend Engineering",

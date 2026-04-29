@@ -131,6 +131,11 @@ const featuredSkills = skills.slice(0, 4);
       <div class="post-grid">
         {posts.map((post) => (
           <a class="post-card" href={post.href}>
+            {post.coverImage && (
+              <div class="post-cover">
+                <img src={post.coverImage} alt={post.title} loading="lazy" />
+              </div>
+            )}
             <p class="post-meta">
               <span>{post.tag}</span>
               <time datetime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time>

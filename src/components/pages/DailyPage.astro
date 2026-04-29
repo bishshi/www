@@ -1,0 +1,79 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { getSiteCopy, type LocaleCode } from "../../data/site";
+import { getDailyItems } from "../../lib/daily";
+
+type Props = {
+  locale: LocaleCode;
+};
+
+const { locale } = Astro.props;
+const copy = getSiteCopy(locale);
+const { daily, site } = copy;
+const items = await getDailyItems(locale);
+
+const formatDateTime = (value: number) =>
+  new Intl.DateTimeFormat(locale === "zh-cn" ? "zh-CN" : "en", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  }).format(new Date(value * 1000));
+---
+
+<MainLayout title={`${site.name} | ${daily.title}`} description={site.description} locale={locale} page="daily">
+  <main class="page-shell">
+    <section class="page-intro">
+      <p class="eyebrow">{daily.title}</p>
+      <h1>{daily.title}</h1>
+      <p class="page-lead">{daily.lead}</p>
+    </section>
+
+    <section class="daily-grid">
+      {items.map((item) => (
+        <article
+          class:list={[
+            "daily-card",
+            item.images.length > 0 && "has-image",
+            item.images.length > 1 && "has-gallery",
+            item.contentText.length < 28 && "is-brief"
+          ]}
+        >
+          <div class="daily-meta">
+            <div>
+              <strong>{item.username}</strong>
+            </div>
+            <time datetime={new Date(item.createdAt * 1000).toISOString()}>
+              {formatDateTime(item.createdAt)}
+            </time>
+          </div>
+
+          <div class="daily-content" set:html={item.contentHtml}></div>
+
+          {item.images.length > 0 && (
+            <div class:list={["daily-images", item.images.length === 1 && "is-single"]}>
+              {item.images.map((image) => (
+                <a href={image.url} target="_blank" rel="noreferrer noopener">
+                  <img
+                    src={image.url}
+                    alt={image.alt}
+                    loading="lazy"
+                    width={image.width}
+                    height={image.height}
+                  />
+                </a>
+              ))}
+            </div>
+          )}
+
+          {item.tags.length > 0 && (
+            <div class="daily-tags">
+              {item.tags.map((tag) => <span>{tag}</span>)}
+            </div>
+          )}
+        </article>
+      ))}
+    </section>
+  </main>
+</MainLayout>
