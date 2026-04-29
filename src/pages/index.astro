@@ -1,0 +1,99 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { getRecentPosts } from "../lib/rss";
+import { projects, site, skills } from "../data/site";
+
+const posts = await getRecentPosts();
+
+const formatDate = (value: string) =>
+  new Intl.DateTimeFormat("en", {
+    year: "numeric",
+    month: "short",
+    day: "numeric"
+  }).format(new Date(value));
+---
+
+<MainLayout title={`${site.name} | Personal Homepage`} description={site.description}>
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Personal homepage</p>
+        <h1>{site.name}</h1>
+        <p class="hero-title">{site.title}</p>
+        <p class="hero-text">{site.description}</p>
+        <div class="hero-actions">
+          <a class="button-primary" href={`mailto:${site.email}`}>Get in touch</a>
+          <a class="button-secondary" href="#writing">Read recent posts</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <p class="card-label">Basecamp</p>
+        <p>{site.intro}</p>
+        <ul class="meta-list">
+          <li>
+            <span>Location</span>
+            <strong>{site.location}</strong>
+          </li>
+          <li>
+            <span>Email</span>
+            <strong>{site.email}</strong>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <p class="eyebrow">Focus</p>
+        <h2>Work shaped by clarity, performance, and craft</h2>
+      </div>
+      <div class="chip-grid">
+        {skills.map((skill) => <span class="chip">{skill}</span>)}
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <p class="eyebrow">Selected projects</p>
+        <h2>A few things I have been building</h2>
+      </div>
+      <div class="project-grid">
+        {projects.map((project) => (
+          <article class="project-card">
+            <div class="project-topline">
+              <h3>{project.title}</h3>
+              <a href={project.href}>View</a>
+            </div>
+            <p>{project.description}</p>
+            <div class="project-tags">
+              {project.stack.map((item) => <span>{item}</span>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="panel" id="writing">
+      <div class="section-heading">
+        <p class="eyebrow">From the blog</p>
+        <h2>Recent writing pulled from RSS</h2>
+        <p class="section-note">
+          This area is already wired to a data layer, and we can switch it from placeholder data to
+          your RSS feed in one step later.
+        </p>
+      </div>
+      <div class="post-grid">
+        {posts.map((post) => (
+          <a class="post-card" href={post.href}>
+            <p class="post-meta">
+              <span>{post.tag}</span>
+              <time datetime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+            </p>
+            <h3>{post.title}</h3>
+            <p>{post.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</MainLayout>
