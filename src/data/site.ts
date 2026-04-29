@@ -1,8 +1,20 @@
+export type QuickLink = {
+  label: string;
+  href: string;
+};
+
+export type FocusArea = {
+  title: string;
+  description: string;
+  bullets: string[];
+};
+
 export type Project = {
   title: string;
   description: string;
   href: string;
   stack: string[];
+  outcome: string;
 };
 
 export type PostCard = {
@@ -13,6 +25,14 @@ export type PostCard = {
   tag: string;
 };
 
+export const navigation: QuickLink[] = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Focus", href: "/focus" },
+  { label: "Projects", href: "/projects" },
+  { label: "Blog", href: "/blog" }
+];
+
 export const site = {
   name: "Your Name",
   title: "Builder, developer, and writer",
@@ -21,7 +41,14 @@ export const site = {
   location: "Shanghai / Remote",
   email: "hello@example.com",
   intro:
-    "This homepage is a personal basecamp: a quick way to understand what I make, what I care about, and what I have been writing lately."
+    "This homepage is a personal basecamp: a quick way to understand what I make, what I care about, and what I have been writing lately.",
+  longBio:
+    "I care about the part where strategy meets execution. That usually means shaping clear product direction, building resilient frontend systems, and writing enough along the way that the work stays understandable for the next version of me and for the team around me.",
+  principles: [
+    "Use structure to make complex things feel calm.",
+    "Treat performance as part of the experience, not an afterthought.",
+    "Write and document as a way to scale judgment."
+  ]
 };
 
 export const skills = [
@@ -29,7 +56,41 @@ export const skills = [
   "TypeScript",
   "Astro",
   "System Design",
-  "DX and Tooling"
+  "DX and Tooling",
+  "Technical Writing"
+];
+
+export const focusAreas: FocusArea[] = [
+  {
+    title: "Product-minded frontend",
+    description:
+      "I like interfaces that explain themselves quickly and still hold up under real product complexity.",
+    bullets: [
+      "Information hierarchy that guides attention",
+      "Responsive layouts that keep their personality",
+      "Interaction decisions grounded in user outcomes"
+    ]
+  },
+  {
+    title: "Performance and maintainability",
+    description:
+      "Fast pages are useful, but maintainable systems are what keep a product healthy after launch.",
+    bullets: [
+      "Lean rendering and sensible data flow",
+      "Clear component boundaries and reusable patterns",
+      "Small abstractions instead of framework theater"
+    ]
+  },
+  {
+    title: "Writing as product leverage",
+    description:
+      "I use writing to align teams, preserve reasoning, and turn implementation details into durable knowledge.",
+    bullets: [
+      "Architecture notes and implementation rationale",
+      "Public technical essays and internal docs",
+      "Editorial systems for keeping content alive"
+    ]
+  }
 ];
 
 export const projects: Project[] = [
@@ -38,21 +99,32 @@ export const projects: Project[] = [
     description:
       "A content-driven platform focused on fast page loads, resilient architecture, and calm editorial workflows.",
     href: "#",
-    stack: ["Astro", "TypeScript", "Tailwind"]
+    stack: ["Astro", "TypeScript", "Tailwind"],
+    outcome: "Improved publishing velocity with a cleaner authoring path and stronger performance baseline."
   },
   {
     title: "Signal Board",
     description:
       "An internal dashboard that translates noisy data into clear decisions through a strong information hierarchy.",
     href: "#",
-    stack: ["React", "Node.js", "Charts"]
+    stack: ["React", "Node.js", "Charts"],
+    outcome: "Reduced time-to-insight by simplifying how teams interpret operational metrics."
   },
   {
     title: "Studio Notes",
     description:
       "A writing and research space for product thinking, engineering notes, and experiments in digital publishing.",
     href: "#",
-    stack: ["Markdown", "RSS", "SEO"]
+    stack: ["Markdown", "RSS", "SEO"],
+    outcome: "Created a lightweight workflow for turning active work into durable writing."
+  },
+  {
+    title: "Northwind Console",
+    description:
+      "A structured admin experience for reviewing content quality, workflow states, and release readiness.",
+    href: "#",
+    stack: ["Next.js", "Design Systems", "APIs"],
+    outcome: "Gave operators a clearer review path and fewer handoff mistakes during launches."
   }
 ];
 
@@ -80,5 +152,21 @@ export const samplePosts: PostCard[] = [
     href: "#",
     publishedAt: "2026-03-10",
     tag: "Writing"
+  },
+  {
+    title: "How I choose what belongs on a homepage",
+    summary:
+      "A framework for deciding what should be immediate, what should be linked away, and what should stay out entirely.",
+    href: "#",
+    publishedAt: "2026-02-19",
+    tag: "Personal Site"
+  },
+  {
+    title: "The quiet value of predictable UI systems",
+    summary:
+      "Why consistency is not about making everything look the same, but helping people trust what comes next.",
+    href: "#",
+    publishedAt: "2026-01-29",
+    tag: "Design Systems"
   }
 ];

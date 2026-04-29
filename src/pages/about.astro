@@ -1,0 +1,68 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { site, skills } from "../data/site";
+---
+
+<MainLayout title={`${site.name} | About`} description={site.description}>
+  <main class="page-shell">
+    <section class="page-intro">
+      <p class="eyebrow">About</p>
+      <h1>Personal profile</h1>
+      <p class="page-lead">{site.longBio}</p>
+    </section>
+
+    <section class="panel split-panel">
+      <div>
+        <p class="eyebrow">Overview</p>
+        <h2>Building with both taste and structure</h2>
+        <p class="section-copy">{site.intro}</p>
+        <p class="section-copy">{site.description}</p>
+      </div>
+      <div class="info-card">
+        <p class="card-label">Snapshot</p>
+        <ul class="meta-list meta-list--compact">
+          <li>
+            <span>Role</span>
+            <strong>{site.title}</strong>
+          </li>
+          <li>
+            <span>Based in</span>
+            <strong>{site.location}</strong>
+          </li>
+          <li>
+            <span>Contact</span>
+            <strong>{site.email}</strong>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <p class="eyebrow">Principles</p>
+        <h2>The things I try to stay consistent about</h2>
+      </div>
+      <div class="feature-grid">
+        {site.principles.map((principle) => (
+          <article class="feature-card">
+            <h3>{principle}</h3>
+            <p>
+              A good personal site should feel specific. These principles are what shape how I make
+              product decisions, write code, and communicate tradeoffs.
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <p class="eyebrow">Capabilities</p>
+        <h2>Skills and tools I keep close</h2>
+      </div>
+      <div class="chip-grid">
+        {skills.map((skill) => <span class="chip">{skill}</span>)}
+      </div>
+    </section>
+  </main>
+</MainLayout>

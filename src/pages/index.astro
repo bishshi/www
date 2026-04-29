@@ -1,16 +1,13 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
 import { getRecentPosts } from "../lib/rss";
-import { projects, site, skills } from "../data/site";
+import { focusAreas, projects, site, skills } from "../data/site";
+import { formatDate } from "../lib/format";
 
-const posts = await getRecentPosts();
-
-const formatDate = (value: string) =>
-  new Intl.DateTimeFormat("en", {
-    year: "numeric",
-    month: "short",
-    day: "numeric"
-  }).format(new Date(value));
+const posts = (await getRecentPosts()).slice(0, 3);
+const featuredProjects = projects.slice(0, 2);
+const featuredFocus = focusAreas.slice(0, 2);
+const featuredSkills = skills.slice(0, 4);
 ---
 
 <MainLayout title={`${site.name} | Personal Homepage`} description={site.description}>
@@ -22,8 +19,8 @@ const formatDate = (value: string) =>
         <p class="hero-title">{site.title}</p>
         <p class="hero-text">{site.description}</p>
         <div class="hero-actions">
-          <a class="button-primary" href={`mailto:${site.email}`}>Get in touch</a>
-          <a class="button-secondary" href="#writing">Read recent posts</a>
+          <a class="button-primary" href="/about">Explore profile</a>
+          <a class="button-secondary" href="/blog">Read recent posts</a>
         </div>
       </div>
       <aside class="hero-card">
@@ -43,28 +40,57 @@ const formatDate = (value: string) =>
     </section>
 
     <section class="panel">
-      <div class="section-heading">
-        <p class="eyebrow">Focus</p>
-        <h2>Work shaped by clarity, performance, and craft</h2>
+      <div class="section-heading section-heading--with-link">
+        <div>
+          <p class="eyebrow">About</p>
+          <h2>A quick read on who I am and how I work</h2>
+          <p class="section-note">{site.longBio}</p>
+        </div>
+        <a class="section-link" href="/about">Open full profile</a>
       </div>
       <div class="chip-grid">
-        {skills.map((skill) => <span class="chip">{skill}</span>)}
+        {featuredSkills.map((skill) => <span class="chip">{skill}</span>)}
       </div>
     </section>
 
     <section class="panel">
-      <div class="section-heading">
-        <p class="eyebrow">Selected projects</p>
-        <h2>A few things I have been building</h2>
+      <div class="section-heading section-heading--with-link">
+        <div>
+          <p class="eyebrow">Focus</p>
+          <h2>What I spend most of my time improving</h2>
+        </div>
+        <a class="section-link" href="/focus">See all focus areas</a>
       </div>
-      <div class="project-grid">
-        {projects.map((project) => (
+      <div class="feature-grid">
+        {featuredFocus.map((item) => (
+          <article class="feature-card">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <ul class="detail-list">
+              {item.bullets.slice(0, 2).map((bullet) => <li>{bullet}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading section-heading--with-link">
+        <div>
+          <p class="eyebrow">Selected projects</p>
+          <h2>Featured work with room for deeper case studies later</h2>
+        </div>
+        <a class="section-link" href="/projects">View all projects</a>
+      </div>
+      <div class="project-grid project-grid--two">
+        {featuredProjects.map((project) => (
           <article class="project-card">
             <div class="project-topline">
               <h3>{project.title}</h3>
               <a href={project.href}>View</a>
             </div>
             <p>{project.description}</p>
+            <p class="project-outcome">{project.outcome}</p>
             <div class="project-tags">
               {project.stack.map((item) => <span>{item}</span>)}
             </div>
@@ -73,14 +99,17 @@ const formatDate = (value: string) =>
       </div>
     </section>
 
-    <section class="panel" id="writing">
-      <div class="section-heading">
-        <p class="eyebrow">From the blog</p>
-        <h2>Recent writing pulled from RSS</h2>
-        <p class="section-note">
-          This area is already wired to a data layer, and we can switch it from placeholder data to
-          your RSS feed in one step later.
-        </p>
+    <section class="panel">
+      <div class="section-heading section-heading--with-link">
+        <div>
+          <p class="eyebrow">From the blog</p>
+          <h2>Recent writing, with the full archive on its own page</h2>
+          <p class="section-note">
+            We can switch this from placeholder data to your RSS feed later without changing the
+            page structure.
+          </p>
+        </div>
+        <a class="section-link" href="/blog">Open blog page</a>
       </div>
       <div class="post-grid">
         {posts.map((post) => (

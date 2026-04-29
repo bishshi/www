@@ -1,0 +1,32 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { focusAreas, site } from "../data/site";
+---
+
+<MainLayout title={`${site.name} | Focus`} description={site.description}>
+  <main class="page-shell">
+    <section class="page-intro">
+      <p class="eyebrow">Focus</p>
+      <h1>Core areas of emphasis</h1>
+      <p class="page-lead">
+        This page is where the homepage summary opens up into more detail. It is useful for showing
+        what kind of work you want to be associated with, not just what tools you know.
+      </p>
+    </section>
+
+    <section class="stack-grid">
+      {focusAreas.map((item) => (
+        <article class="panel focus-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Area</p>
+            <h2>{item.title}</h2>
+            <p class="section-note">{item.description}</p>
+          </div>
+          <ul class="detail-list detail-list--spacious">
+            {item.bullets.map((bullet) => <li>{bullet}</li>)}
+          </ul>
+        </article>
+      ))}
+    </section>
+  </main>
+</MainLayout>

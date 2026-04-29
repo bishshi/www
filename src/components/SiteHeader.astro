@@ -1,0 +1,25 @@
+---
+import { navigation, site } from "../data/site";
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="page-shell page-shell--header">
+    <a class="brand" href="/">
+      <span class="brand-mark">YN</span>
+      <span class="brand-copy">
+        <strong>{site.name}</strong>
+        <small>{site.title}</small>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      {navigation.map((item) => (
+        <a class:list={["nav-link", currentPath === item.href && "is-active"]} href={item.href}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

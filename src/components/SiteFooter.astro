@@ -1,0 +1,24 @@
+---
+import { navigation, site } from "../data/site";
+---
+
+<footer class="site-footer">
+  <div class="page-shell footer-grid">
+    <div>
+      <p class="eyebrow">Stay connected</p>
+      <h2 class="footer-title">{site.name}</h2>
+      <p class="footer-copy">{site.description}</p>
+    </div>
+    <div>
+      <p class="footer-label">Pages</p>
+      <div class="footer-links">
+        {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+      </div>
+    </div>
+    <div>
+      <p class="footer-label">Contact</p>
+      <a class="footer-mail" href={`mailto:${site.email}`}>{site.email}</a>
+      <p class="footer-copy">{site.location}</p>
+    </div>
+  </div>
+</footer>

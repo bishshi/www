@@ -1,4 +1,7 @@
 ---
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+
 type Props = {
   title?: string;
   description?: string;
@@ -25,7 +28,9 @@ const {
     />
   </head>
   <body>
+    <SiteHeader />
     <slot />
+    <SiteFooter />
   </body>
 </html>
 
