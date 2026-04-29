@@ -1,6 +1,7 @@
-import { getSiteCopy, type LocaleCode } from "../data/site";
+﻿import { getSiteCopy, type LocaleCode } from "../data/site";
 
 const DAILY_API_URL = "https://mm.biss.click/api/echo/page";
+const DAILY_DETAIL_BASE_URL = "https://mm.biss.click/echo";
 
 export type DailyImage = {
   url: string;
@@ -11,6 +12,7 @@ export type DailyImage = {
 
 export type DailyItem = {
   id: string;
+  href: string;
   contentHtml: string;
   contentText: string;
   username: string;
@@ -24,7 +26,7 @@ function escapeHtml(value: string) {
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
+    .replace(/\"/g, "&quot;")
     .replace(/'/g, "&#39;");
 }
 
@@ -46,25 +48,27 @@ function stripMarkup(content: string) {
 }
 
 function getFallbackDaily(locale: LocaleCode): DailyItem[] {
-  const zh = [
+  const zh: DailyItem[] = [
     {
       id: "daily-fallback-1",
+      href: `${DAILY_DETAIL_BASE_URL}/daily-fallback-1`,
       contentHtml: "这里会展示你的日常动态。接口不可用时，会先回退到这个占位状态。",
       contentText: "这里会展示你的日常动态。接口不可用时，会先回退到这个占位状态。",
       username: "biss",
-      createdAt: Date.now(),
+      createdAt: Math.floor(Date.now() / 1000),
       tags: ["占位"],
       images: []
     }
   ];
 
-  const en = [
+  const en: DailyItem[] = [
     {
       id: "daily-fallback-1",
+      href: `${DAILY_DETAIL_BASE_URL}/daily-fallback-1`,
       contentHtml: "Your daily updates will appear here. This placeholder is used when the remote feed is unavailable.",
       contentText: "Your daily updates will appear here. This placeholder is used when the remote feed is unavailable.",
       username: "biss",
-      createdAt: Date.now(),
+      createdAt: Math.floor(Date.now() / 1000),
       tags: ["Fallback"],
       images: []
     }
@@ -96,6 +100,7 @@ export async function getDailyItems(locale: LocaleCode): Promise<DailyItem[]> {
 
     return items.map((item: any) => {
       const content = String(item.content ?? "");
+      const id = String(item.id ?? crypto.randomUUID());
       const images = Array.isArray(item.echo_files)
         ? item.echo_files
             .map((fileItem: any) => fileItem?.file)
@@ -110,14 +115,16 @@ export async function getDailyItems(locale: LocaleCode): Promise<DailyItem[]> {
         : [];
 
       return {
-        id: String(item.id ?? crypto.randomUUID()),
+        id,
+        href: `${DAILY_DETAIL_BASE_URL}/${id}`,
         contentHtml: formatContent(content),
         contentText: stripMarkup(content),
         username: String(item.username ?? getSiteCopy(locale).site.name),
-        createdAt: Number(item.created_at ?? Date.now()),
-        tags: Array.isArray(item.tags) && item.tags.length
-          ? item.tags.map((tag: any) => String(tag.name ?? "")).filter(Boolean)
-          : [],
+        createdAt: Number(item.created_at ?? Math.floor(Date.now() / 1000)),
+        tags:
+          Array.isArray(item.tags) && item.tags.length
+            ? item.tags.map((tag: any) => String(tag.name ?? "")).filter(Boolean)
+            : [],
         images
       } satisfies DailyItem;
     });

@@ -474,6 +474,7 @@ a {
 }
 
 .daily-card {
+  position: relative;
   display: inline-block;
   width: 100%;
   margin: 0 0 1rem;
@@ -498,6 +499,13 @@ a {
   box-shadow: 0 24px 44px rgba(32, 23, 15, 0.1);
 }
 
+.daily-stretched-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
 .daily-card.is-brief .daily-content {
   font-size: 1.2rem;
   line-height: 1.65;
@@ -511,6 +519,8 @@ a {
 }
 
 .daily-meta {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -530,17 +540,23 @@ a {
 }
 
 .daily-content {
+  position: relative;
+  z-index: 2;
   color: var(--text);
   line-height: 1.8;
 }
 
 .daily-content a {
+  position: relative;
+  z-index: 3;
   color: var(--accent-deep);
   text-decoration: underline;
   text-decoration-color: rgba(184, 92, 56, 0.35);
 }
 
 .daily-images {
+  position: relative;
+  z-index: 3;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
@@ -558,6 +574,11 @@ a {
   box-shadow: inset 0 0 0 1px rgba(68, 52, 32, 0.08);
 }
 
+.daily-image-link {
+  position: relative;
+  z-index: 3;
+}
+
 .daily-images img {
   display: block;
   width: 100%;
@@ -571,6 +592,8 @@ a {
 }
 
 .daily-tags {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -584,6 +607,18 @@ a {
   color: var(--accent-deep);
   font-size: 0.84rem;
   font-weight: 600;
+}
+
+.daily-card-cta {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1rem;
+  color: var(--accent-deep);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .section-link {

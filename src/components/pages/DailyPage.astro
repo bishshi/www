@@ -40,6 +40,14 @@ const formatDateTime = (value: number) =>
             item.contentText.length < 28 && "is-brief"
           ]}
         >
+          <a
+            class="daily-stretched-link"
+            href={item.href}
+            target="_blank"
+            rel="noreferrer noopener"
+            aria-label={`Open daily post ${item.id}`}
+          ></a>
+
           <div class="daily-meta">
             <div>
               <strong>{item.username}</strong>
@@ -54,7 +62,7 @@ const formatDateTime = (value: number) =>
           {item.images.length > 0 && (
             <div class:list={["daily-images", item.images.length === 1 && "is-single"]}>
               {item.images.map((image) => (
-                <a href={image.url} target="_blank" rel="noreferrer noopener">
+                <a class="daily-image-link" href={image.url} target="_blank" rel="noreferrer noopener">
                   <img
                     src={image.url}
                     alt={image.alt}
@@ -72,6 +80,10 @@ const formatDateTime = (value: number) =>
               {item.tags.map((tag) => <span>{tag}</span>)}
             </div>
           )}
+
+          <div class="daily-card-cta">
+            <span>{locale === "zh-cn" ? "查看原动态" : "Open original post"}</span>
+          </div>
         </article>
       ))}
     </section>
