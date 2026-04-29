@@ -1,5 +1,10 @@
 ---
+export const prerender = false;
+
 import HomePage from "../../components/pages/HomePage.astro";
+import { BLOG_CACHE_CONTROL } from "../../lib/cache";
+
+Astro.response.headers.set("Cache-Control", BLOG_CACHE_CONTROL);
 ---
 
 <HomePage locale="en" />

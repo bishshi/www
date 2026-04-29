@@ -1,5 +1,10 @@
 ---
+export const prerender = false;
+
 import DailyPage from "../components/pages/DailyPage.astro";
+import { DAILY_CACHE_CONTROL } from "../lib/cache";
+
+Astro.response.headers.set("Cache-Control", DAILY_CACHE_CONTROL);
 ---
 
 <DailyPage locale="zh-cn" />
