@@ -60,6 +60,24 @@ const { about, site, skills } = copy;
       </div>
     </section>
 
+    <section class="panel" id="focus-areas">
+      <div class="section-heading">
+        <p class="eyebrow">{about.focusEyebrow}</p>
+        <h2>{about.focusTitle}</h2>
+      </div>
+      <div class="feature-grid">
+        {copy.focusAreas.map((item) => (
+          <article class="feature-card">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <ul class="detail-list">
+              {item.bullets.map((bullet) => <li>{bullet}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
     <section class="panel">
       <div class="section-heading">
         <p class="eyebrow">{about.capabilitiesEyebrow}</p>

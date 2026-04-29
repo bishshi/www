@@ -1,7 +1,7 @@
-export type LocaleCode = "zh-cn" | "en";
+﻿export type LocaleCode = "zh-cn" | "en";
 
 export type QuickLink = {
-  key: "home" | "about" | "focus" | "projects" | "blog";
+  key: "home" | "about" | "projects" | "blog";
   label: string;
 };
 
@@ -42,7 +42,7 @@ export type SiteCopy = {
   common: {
     homeLabel: string;
     openFullProfile: string;
-    openAllFocus: string;
+    openFocusInAbout: string;
     viewAllProjects: string;
     openBlogPage: string;
     exploreProfile: string;
@@ -67,6 +67,8 @@ export type SiteCopy = {
   about: {
     title: string;
     lead: string;
+    focusEyebrow: string;
+    focusTitle: string;
     overviewEyebrow: string;
     overviewTitle: string;
     principlesEyebrow: string;
@@ -78,11 +80,6 @@ export type SiteCopy = {
     roleLabel: string;
     basedInLabel: string;
     contactLabel: string;
-  };
-  focus: {
-    title: string;
-    lead: string;
-    areaEyebrow: string;
   };
   projectsPage: {
     title: string;
@@ -109,8 +106,7 @@ const copy: Record<LocaleCode, SiteCopy> = {
       description: "我做讲究结构、性能和表达的产品，也会把思考整理成长期有价值的文字。",
       location: "上海 / Remote",
       email: "hello@example.com",
-      intro:
-        "这里像我的个人基站。你可以快速了解我在做什么、重视什么，以及最近写了哪些内容。",
+      intro: "这里像我的个人基站。你可以快速了解我在做什么、重视什么，以及最近写了哪些内容。",
       longBio:
         "我比较在意策略和执行真正接上的那一段。通常这意味着把产品方向讲清楚，把前端系统搭稳，也把过程中的判断和经验写下来，让团队和未来的自己都更容易接手。",
       principles: [
@@ -122,14 +118,13 @@ const copy: Record<LocaleCode, SiteCopy> = {
     navigation: [
       { key: "home", label: "首页" },
       { key: "about", label: "个人主页" },
-      { key: "focus", label: "重点方向" },
       { key: "projects", label: "精选项目" },
       { key: "blog", label: "博客" }
     ],
     common: {
       homeLabel: "个人主页",
       openFullProfile: "查看完整介绍",
-      openAllFocus: "查看全部重点",
+      openFocusInAbout: "在个人主页中查看重点方向",
       viewAllProjects: "查看全部项目",
       openBlogPage: "打开博客页",
       exploreProfile: "进入个人主页",
@@ -154,6 +149,8 @@ const copy: Record<LocaleCode, SiteCopy> = {
     about: {
       title: "个人主页",
       lead: "这一页承接首页的摘要内容，适合更完整地介绍你是谁、你怎么工作、你擅长什么。",
+      focusEyebrow: "重点方向",
+      focusTitle: "我长期会持续打磨和投入的领域",
       overviewEyebrow: "概览",
       overviewTitle: "重视表达，也重视系统落地",
       principlesEyebrow: "原则",
@@ -165,11 +162,6 @@ const copy: Record<LocaleCode, SiteCopy> = {
       roleLabel: "角色",
       basedInLabel: "所在",
       contactLabel: "联系"
-    },
-    focus: {
-      title: "重点方向",
-      lead: "这一页把首页里的重点摘要展开，帮助别人理解你真正长期想做的事情，而不只是你会哪些工具。",
-      areaEyebrow: "方向"
     },
     projectsPage: {
       title: "精选项目",
@@ -286,14 +278,13 @@ const copy: Record<LocaleCode, SiteCopy> = {
     navigation: [
       { key: "home", label: "Home" },
       { key: "about", label: "About" },
-      { key: "focus", label: "Focus" },
       { key: "projects", label: "Projects" },
       { key: "blog", label: "Blog" }
     ],
     common: {
       homeLabel: "Personal homepage",
       openFullProfile: "Open full profile",
-      openAllFocus: "See all focus areas",
+      openFocusInAbout: "See focus areas in About",
       viewAllProjects: "View all projects",
       openBlogPage: "Open blog page",
       exploreProfile: "Explore profile",
@@ -319,6 +310,8 @@ const copy: Record<LocaleCode, SiteCopy> = {
     about: {
       title: "About",
       lead: "This page expands the summary from the homepage and gives more room to explain who you are, how you work, and what you are good at.",
+      focusEyebrow: "Focus",
+      focusTitle: "The areas I keep sharpening and investing in over time",
       overviewEyebrow: "Overview",
       overviewTitle: "Thoughtful communication backed by solid systems",
       principlesEyebrow: "Principles",
@@ -331,11 +324,6 @@ const copy: Record<LocaleCode, SiteCopy> = {
       roleLabel: "Role",
       basedInLabel: "Based in",
       contactLabel: "Contact"
-    },
-    focus: {
-      title: "Focus",
-      lead: "This page opens up the brief homepage summary and helps people understand the kind of work you want to be known for, not only the tools you use.",
-      areaEyebrow: "Area"
     },
     projectsPage: {
       title: "Projects",
