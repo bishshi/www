@@ -1,0 +1,43 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { getSiteCopy, type LocaleCode } from "../../data/site";
+
+type Props = {
+  locale: LocaleCode;
+};
+
+const { locale } = Astro.props;
+const copy = getSiteCopy(locale);
+const { common, projects, projectsPage, site } = copy;
+---
+
+<MainLayout
+  title={`${site.name} | ${projectsPage.title}`}
+  description={site.description}
+  locale={locale}
+  page="projects"
+>
+  <main class="page-shell">
+    <section class="page-intro">
+      <p class="eyebrow">{projectsPage.title}</p>
+      <h1>{projectsPage.title}</h1>
+      <p class="page-lead">{projectsPage.lead}</p>
+    </section>
+
+    <section class="project-grid project-grid--stacked">
+      {projects.map((project) => (
+        <article class="project-card project-card--large">
+          <div class="project-topline">
+            <h3>{project.title}</h3>
+            <a href={project.href}>{common.viewProject}</a>
+          </div>
+          <p>{project.description}</p>
+          <p class="project-outcome">{project.outcome}</p>
+          <div class="project-tags">
+            {project.stack.map((item) => <span>{item}</span>)}
+          </div>
+        </article>
+      ))}
+    </section>
+  </main>
+</MainLayout>

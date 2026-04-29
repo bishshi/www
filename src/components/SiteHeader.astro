@@ -1,12 +1,21 @@
 ---
-import { navigation, site } from "../data/site";
+import { getSiteCopy, type LocaleCode } from "../data/site";
+import { getPageUrl, type PageKey } from "../lib/i18n";
 
+type Props = {
+  locale: LocaleCode;
+  page: PageKey;
+};
+
+const { locale, page } = Astro.props;
 const currentPath = Astro.url.pathname;
+const copy = getSiteCopy(locale);
+const site = copy.site;
 ---
 
 <header class="site-header">
   <div class="page-shell page-shell--header">
-    <a class="brand" href="/">
+    <a class="brand" href={getPageUrl(locale, "home")}>
       <span class="brand-mark">YN</span>
       <span class="brand-copy">
         <strong>{site.name}</strong>
@@ -15,11 +24,23 @@ const currentPath = Astro.url.pathname;
     </a>
 
     <nav class="site-nav" aria-label="Primary">
-      {navigation.map((item) => (
-        <a class:list={["nav-link", currentPath === item.href && "is-active"]} href={item.href}>
+      {copy.navigation.map((item) => (
+        <a
+          class:list={["nav-link", currentPath === getPageUrl(locale, item.key) && "is-active"]}
+          href={getPageUrl(locale, item.key)}
+        >
           {item.label}
         </a>
       ))}
     </nav>
+
+    <div class="locale-switcher" aria-label="Language switcher">
+      <a class:list={["locale-link", locale === "zh-cn" && "is-active"]} href={getPageUrl("zh-cn", page)}>
+        中文
+      </a>
+      <a class:list={["locale-link", locale === "en" && "is-active"]} href={getPageUrl("en", page)}>
+        EN
+      </a>
+    </div>
   </div>
 </header>

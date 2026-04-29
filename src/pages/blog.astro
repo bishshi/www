@@ -1,34 +1,5 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";
-import { site } from "../data/site";
-import { getRecentPosts } from "../lib/rss";
-import { formatDate } from "../lib/format";
-
-const posts = await getRecentPosts();
+import BlogPage from "../components/pages/BlogPage.astro";
 ---
 
-<MainLayout title={`${site.name} | Blog`} description={site.description}>
-  <main class="page-shell">
-    <section class="page-intro">
-      <p class="eyebrow">Blog</p>
-      <h1>Writing and notes</h1>
-      <p class="page-lead">
-        This page is already structured for RSS-driven article cards. Once your feed is connected,
-        this becomes the bridge between the personal homepage and your main writing site.
-      </p>
-    </section>
-
-    <section class="post-grid post-grid--stacked">
-      {posts.map((post) => (
-        <a class="post-card post-card--large" href={post.href}>
-          <p class="post-meta">
-            <span>{post.tag}</span>
-            <time datetime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-          </p>
-          <h3>{post.title}</h3>
-          <p>{post.summary}</p>
-        </a>
-      ))}
-    </section>
-  </main>
-</MainLayout>
+<BlogPage locale="zh-cn" />

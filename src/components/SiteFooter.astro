@@ -1,22 +1,31 @@
 ---
-import { navigation, site } from "../data/site";
+import { getSiteCopy, type LocaleCode } from "../data/site";
+import { getPageUrl } from "../lib/i18n";
+
+type Props = {
+  locale: LocaleCode;
+};
+
+const { locale } = Astro.props;
+const copy = getSiteCopy(locale);
+const site = copy.site;
 ---
 
 <footer class="site-footer">
   <div class="page-shell footer-grid">
     <div>
-      <p class="eyebrow">Stay connected</p>
+      <p class="eyebrow">{copy.common.stayConnected}</p>
       <h2 class="footer-title">{site.name}</h2>
       <p class="footer-copy">{site.description}</p>
     </div>
     <div>
-      <p class="footer-label">Pages</p>
+      <p class="footer-label">{copy.common.pages}</p>
       <div class="footer-links">
-        {navigation.map((item) => <a href={item.href}>{item.label}</a>)}
+        {copy.navigation.map((item) => <a href={getPageUrl(locale, item.key)}>{item.label}</a>)}
       </div>
     </div>
     <div>
-      <p class="footer-label">Contact</p>
+      <p class="footer-label">{copy.common.contact}</p>
       <a class="footer-mail" href={`mailto:${site.email}`}>{site.email}</a>
       <p class="footer-copy">{site.location}</p>
     </div>

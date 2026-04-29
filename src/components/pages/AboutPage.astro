@@ -1,0 +1,73 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { getSiteCopy, type LocaleCode } from "../../data/site";
+
+type Props = {
+  locale: LocaleCode;
+};
+
+const { locale } = Astro.props;
+const copy = getSiteCopy(locale);
+const { about, site, skills } = copy;
+---
+
+<MainLayout title={`${site.name} | ${about.title}`} description={site.description} locale={locale} page="about">
+  <main class="page-shell">
+    <section class="page-intro">
+      <p class="eyebrow">{about.title}</p>
+      <h1>{about.title}</h1>
+      <p class="page-lead">{about.lead}</p>
+    </section>
+
+    <section class="panel split-panel">
+      <div>
+        <p class="eyebrow">{about.overviewEyebrow}</p>
+        <h2>{about.overviewTitle}</h2>
+        <p class="section-copy">{site.intro}</p>
+        <p class="section-copy">{site.description}</p>
+      </div>
+      <div class="info-card">
+        <p class="card-label">{about.snapshotLabel}</p>
+        <ul class="meta-list meta-list--compact">
+          <li>
+            <span>{about.roleLabel}</span>
+            <strong>{site.title}</strong>
+          </li>
+          <li>
+            <span>{about.basedInLabel}</span>
+            <strong>{site.location}</strong>
+          </li>
+          <li>
+            <span>{about.contactLabel}</span>
+            <strong>{site.email}</strong>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <p class="eyebrow">{about.principlesEyebrow}</p>
+        <h2>{about.principlesTitle}</h2>
+      </div>
+      <div class="feature-grid">
+        {site.principles.map((principle) => (
+          <article class="feature-card">
+            <h3>{principle}</h3>
+            <p>{about.principlesBody}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <p class="eyebrow">{about.capabilitiesEyebrow}</p>
+        <h2>{about.capabilitiesTitle}</h2>
+      </div>
+      <div class="chip-grid">
+        {skills.map((skill) => <span class="chip">{skill}</span>)}
+      </div>
+    </section>
+  </main>
+</MainLayout>

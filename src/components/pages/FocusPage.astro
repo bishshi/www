@@ -1,0 +1,37 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { getSiteCopy, type LocaleCode } from "../../data/site";
+
+type Props = {
+  locale: LocaleCode;
+};
+
+const { locale } = Astro.props;
+const copy = getSiteCopy(locale);
+const { focus, focusAreas, site } = copy;
+---
+
+<MainLayout title={`${site.name} | ${focus.title}`} description={site.description} locale={locale} page="focus">
+  <main class="page-shell">
+    <section class="page-intro">
+      <p class="eyebrow">{focus.title}</p>
+      <h1>{focus.title}</h1>
+      <p class="page-lead">{focus.lead}</p>
+    </section>
+
+    <section class="stack-grid">
+      {focusAreas.map((item) => (
+        <article class="panel focus-panel">
+          <div class="section-heading">
+            <p class="eyebrow">{focus.areaEyebrow}</p>
+            <h2>{item.title}</h2>
+            <p class="section-note">{item.description}</p>
+          </div>
+          <ul class="detail-list detail-list--spacious">
+            {item.bullets.map((bullet) => <li>{bullet}</li>)}
+          </ul>
+        </article>
+      ))}
+    </section>
+  </main>
+</MainLayout>

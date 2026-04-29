@@ -1,7 +1,7 @@
-import { samplePosts, type PostCard } from "../data/site";
+import { getSiteCopy, type LocaleCode, type PostCard } from "../data/site";
 
-export async function getRecentPosts(): Promise<PostCard[]> {
+export async function getRecentPosts(locale: LocaleCode): Promise<PostCard[]> {
   // Placeholder data until the RSS source is ready.
   // Later we can swap this for a real RSS fetch and parser.
-  return samplePosts;
+  return getSiteCopy(locale).samplePosts;
 }

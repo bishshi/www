@@ -1,0 +1,145 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { getSiteCopy, type LocaleCode } from "../../data/site";
+import { getRecentPosts } from "../../lib/rss";
+import { formatDate } from "../../lib/format";
+
+type Props = {
+  locale: LocaleCode;
+};
+
+const { locale } = Astro.props;
+const copy = getSiteCopy(locale);
+const { site, common, home, focusAreas, projects, skills } = copy;
+
+const posts = (await getRecentPosts(locale)).slice(0, 3);
+const featuredProjects = projects.slice(0, 2);
+const featuredFocus = focusAreas.slice(0, 2);
+const featuredSkills = skills.slice(0, 4);
+---
+
+<MainLayout title={`${site.name} | ${common.homeLabel}`} description={site.description} locale={locale} page="home">
+  <main class="page-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">{home.eyebrow}</p>
+        <h1>{site.name}</h1>
+        <p class="hero-title">{site.title}</p>
+        <p class="hero-text">{site.description}</p>
+        <div class="hero-actions">
+          <a class="button-primary" href={locale === "zh-cn" ? "/about" : "/en/about"}>
+            {common.exploreProfile}
+          </a>
+          <a class="button-secondary" href={locale === "zh-cn" ? "/blog" : "/en/blog"}>
+            {common.readRecentPosts}
+          </a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <p class="card-label">Basecamp</p>
+        <p>{site.intro}</p>
+        <ul class="meta-list">
+          <li>
+            <span>Location</span>
+            <strong>{site.location}</strong>
+          </li>
+          <li>
+            <span>Email</span>
+            <strong>{site.email}</strong>
+          </li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading section-heading--with-link">
+        <div>
+          <p class="eyebrow">{home.aboutEyebrow}</p>
+          <h2>{home.aboutTitle}</h2>
+          <p class="section-note">{site.longBio}</p>
+        </div>
+        <a class="section-link" href={locale === "zh-cn" ? "/about" : "/en/about"}>
+          {common.openFullProfile}
+        </a>
+      </div>
+      <div class="chip-grid">
+        {featuredSkills.map((skill) => <span class="chip">{skill}</span>)}
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading section-heading--with-link">
+        <div>
+          <p class="eyebrow">{home.focusEyebrow}</p>
+          <h2>{home.focusTitle}</h2>
+        </div>
+        <a class="section-link" href={locale === "zh-cn" ? "/focus" : "/en/focus"}>
+          {common.openAllFocus}
+        </a>
+      </div>
+      <div class="feature-grid">
+        {featuredFocus.map((item) => (
+          <article class="feature-card">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <ul class="detail-list">
+              {item.bullets.slice(0, 2).map((bullet) => <li>{bullet}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading section-heading--with-link">
+        <div>
+          <p class="eyebrow">{home.projectsEyebrow}</p>
+          <h2>{home.projectsTitle}</h2>
+        </div>
+        <a class="section-link" href={locale === "zh-cn" ? "/projects" : "/en/projects"}>
+          {common.viewAllProjects}
+        </a>
+      </div>
+      <div class="project-grid project-grid--two">
+        {featuredProjects.map((project) => (
+          <article class="project-card">
+            <div class="project-topline">
+              <h3>{project.title}</h3>
+              <a href={project.href}>{common.viewProject}</a>
+            </div>
+            <p>{project.description}</p>
+            <p class="project-outcome">{project.outcome}</p>
+            <div class="project-tags">
+              {project.stack.map((item) => <span>{item}</span>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading section-heading--with-link">
+        <div>
+          <p class="eyebrow">{home.blogEyebrow}</p>
+          <h2>{home.blogTitle}</h2>
+          <p class="section-note">{common.recentWritingNote}</p>
+        </div>
+        <a class="section-link" href={locale === "zh-cn" ? "/blog" : "/en/blog"}>
+          {common.openBlogPage}
+        </a>
+      </div>
+      <div class="post-grid">
+        {posts.map((post) => (
+          <a class="post-card" href={post.href}>
+            <p class="post-meta">
+              <span>{post.tag}</span>
+              <time datetime={post.publishedAt}>{formatDate(post.publishedAt, locale)}</time>
+            </p>
+            <h3>{post.title}</h3>
+            <p>{post.summary}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</MainLayout>

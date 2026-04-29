@@ -1,20 +1,26 @@
 ---
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import type { LocaleCode } from "../data/site";
+import type { PageKey } from "../lib/i18n";
 
 type Props = {
   title?: string;
   description?: string;
+  locale: LocaleCode;
+  page: PageKey;
 };
 
 const {
   title = "Personal Homepage",
-  description = "A personal homepage built with Astro."
+  description = "A personal homepage built with Astro.",
+  locale,
+  page
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={locale === "zh-cn" ? "zh-CN" : "en"}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,9 +34,9 @@ const {
     />
   </head>
   <body>
-    <SiteHeader />
+    <SiteHeader locale={locale} page={page} />
     <slot />
-    <SiteFooter />
+    <SiteFooter locale={locale} />
   </body>
 </html>
 

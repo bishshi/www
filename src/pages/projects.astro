@@ -1,33 +1,5 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";
-import { projects, site } from "../data/site";
+import ProjectsPage from "../components/pages/ProjectsPage.astro";
 ---
 
-<MainLayout title={`${site.name} | Projects`} description={site.description}>
-  <main class="page-shell">
-    <section class="page-intro">
-      <p class="eyebrow">Projects</p>
-      <h1>Selected projects</h1>
-      <p class="page-lead">
-        A dedicated page gives your work room to breathe. For now these are polished summary cards,
-        and later we can turn any of them into full case studies.
-      </p>
-    </section>
-
-    <section class="project-grid project-grid--stacked">
-      {projects.map((project) => (
-        <article class="project-card project-card--large">
-          <div class="project-topline">
-            <h3>{project.title}</h3>
-            <a href={project.href}>View</a>
-          </div>
-          <p>{project.description}</p>
-          <p class="project-outcome">{project.outcome}</p>
-          <div class="project-tags">
-            {project.stack.map((item) => <span>{item}</span>)}
-          </div>
-        </article>
-      ))}
-    </section>
-  </main>
-</MainLayout>
+<ProjectsPage locale="zh-cn" />
