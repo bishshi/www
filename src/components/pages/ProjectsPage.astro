@@ -28,6 +28,7 @@ const { common, projects, projectsPage, site } = copy;
     <section class="project-grid project-grid--stacked">
       {projects.map((project) => (
         <article class="project-card project-card--large">
+          <a class="project-stretched-link" href={project.href} aria-label={`${common.viewProject} ${project.title}`}></a>
           <p class="project-meta">
             <span class="project-source">{project.source}</span>
             <span>{project.sourceLabel}</span>

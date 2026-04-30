@@ -415,6 +415,7 @@ a {
 .post-card,
 .feature-card,
 .info-card {
+  position: relative;
   height: 100%;
   padding: 1.25rem;
   border: 1px solid var(--line);
@@ -458,6 +459,23 @@ a {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.project-stretched-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.project-card > *:not(.project-stretched-link) {
+  position: relative;
+  z-index: 2;
+}
+
+.project-topline a {
+  position: relative;
+  z-index: 3;
 }
 
 .project-card p,
