@@ -15,7 +15,11 @@ export type Project = {
   title: string;
   description: string;
   href: string;
+  source: string;
+  sourceLabel: string;
+  kind: string;
   stack: string[];
+  highlights: string[];
   outcome: string;
 };
 
@@ -62,6 +66,7 @@ export type SiteCopy = {
     focusTitle: string;
     projectsEyebrow: string;
     projectsTitle: string;
+    projectsNote: string;
     blogEyebrow: string;
     blogTitle: string;
   };
@@ -85,6 +90,7 @@ export type SiteCopy = {
   projectsPage: {
     title: string;
     lead: string;
+    note: string;
   };
   blog: {
     title: string;
@@ -111,7 +117,7 @@ const copy: Record<LocaleCode, SiteCopy> = {
       description: "随心所欲地构建产品，同时把工作转化成有价值的长期内容。",
       location: "山西 / Remote",
       email: "bishsh2006@outlook.com",
-      intro: "这里像我的个人基站。你可以快速了解我在做什么、重视什么，以及最近写了哪些内容。",
+      intro: "我在做产品、写代码，也持续写作和记录。",
       longBio:
         "我比较在意策略和执行真正接上的那一段。通常这意味着把产品方向讲清楚，把前端系统搭稳，也把过程中的判断和经验写下来，让团队和未来的自己都更容易接手。",
       principles: [
@@ -139,29 +145,30 @@ const copy: Record<LocaleCode, SiteCopy> = {
       stayConnected: "保持联系",
       pages: "页面",
       contact: "联系方式",
-      recentWritingNote: "无"
+      recentWritingNote: ""
     },
     home: {
       eyebrow: "个人主页",
       aboutEyebrow: "关于我",
-      aboutTitle: "先快速认识我，再进入更完整的个人介绍",
+      aboutTitle: "关于我",
       focusEyebrow: "重点方向",
       focusTitle: "我现在最持续投入的几类事情",
       projectsEyebrow: "精选项目",
-      projectsTitle: "先展示一部分代表性工作，后面可以继续扩展成案例",
+      projectsTitle: "GitHub 和自建 Gitea 上的一些项目",
+      projectsNote: "",
       blogEyebrow: "博客文章",
-      blogTitle: "首页展示最近内容，完整列表放到独立页面"
+      blogTitle: "最近更新"
     },
     about: {
       title: "个人主页",
-      lead: "这一页承接首页的摘要内容，适合更完整地介绍你是谁、你怎么工作、你擅长什么。",
+      lead: "我关注产品、前端系统、性能和长期写作。",
       focusEyebrow: "重点方向",
       focusTitle: "我长期会持续打磨和投入的领域",
       overviewEyebrow: "概览",
       overviewTitle: "重视表达，也重视系统落地",
       principlesEyebrow: "原则",
       principlesTitle: "我会尽量长期保持一致的几件事",
-      principlesBody: "一个好的个人站不只是堆信息，而是让别人能更快判断你适合做什么、会怎么做。",
+      principlesBody: "我希望用清楚的表达和稳定的系统把事情做好。",
       capabilitiesEyebrow: "能力与工具",
       capabilitiesTitle: "我常用的能力、方法和技术栈",
       snapshotLabel: "快速信息",
@@ -171,15 +178,16 @@ const copy: Record<LocaleCode, SiteCopy> = {
     },
     projectsPage: {
       title: "精选项目",
-      lead: "独立项目页能让作品更舒展。现在先用信息完整的卡片承接，之后我们可以把任意项目扩展成案例页。"
+      lead: "项目主要托管在 GitHub 和自建 Gitea。",
+      note: ""
     },
     blog: {
       title: "博客与随笔",
-      lead: "这里已经是适合 RSS 驱动的文章列表结构。等接上你的博客源后，它就会成为个人主页和博客网站之间的桥梁。"
+      lead: "记录技术、产品和日常思考。"
     },
     daily: {
       title: "日常动态",
-      lead: "这里用来放一些更轻量、更即时的记录。相比博客文章，它更像是随手记下来的片段、链接、图片和当下想法。"
+      lead: "一些更轻量、更即时的记录。"
     },
     skills: ["前端工程", "TypeScript", "Astro", "系统设计", "开发体验与工具链", "技术写作"],
     focusAreas: [
@@ -201,32 +209,48 @@ const copy: Record<LocaleCode, SiteCopy> = {
     ],
     projects: [
       {
-        title: "Project Atlas",
-        description: "一个以内容为核心的平台，重点放在加载速度、结构稳定性和更平静的编辑工作流上。",
+        title: "Personal Basecamp",
+        description: "个人主页与内容基站，既承接公开展示，也作为博客、项目和日常记录之间的统一入口。",
         href: "#",
-        stack: ["Astro", "TypeScript", "Tailwind"],
-        outcome: "让内容发布路径更清晰，也把整体性能基线做得更稳。"
+        source: "GitHub",
+        sourceLabel: "公开仓库",
+        kind: "个人站点 / 内容系统",
+        stack: ["Astro", "TypeScript", "CSS"],
+        highlights: ["双语结构和统一内容数据层", "移动端导航与项目区块可持续扩展", "适合继续接入 RSS、案例页和部署流水线"],
+        outcome: "把个人展示、内容分发和后续扩展的基础设施放在同一个项目里。"
       },
       {
-        title: "Signal Board",
-        description: "一个内部数据面板，用更清楚的信息层级把复杂数据转成更可判断的业务信号。",
+        title: "Forge Mirror",
+        description: "一套把个人项目同时维护在 GitHub 和自建 Gitea 上的代码托管与同步实践，方便区分公开展示与自主管理。",
         href: "#",
-        stack: ["React", "Node.js", "Charts"],
-        outcome: "减少团队理解指标的成本，让重要信息更快被看见。"
+        source: "Gitea",
+        sourceLabel: "自建实例",
+        kind: "代码托管 / 基础设施",
+        stack: ["Gitea", "Git", "CI/CD"],
+        highlights: ["公共项目与私有项目分层管理", "保留完整 git 历史与镜像能力", "为自部署和自动化脚本留出空间"],
+        outcome: "让项目托管不只依赖单一平台，同时也保留更灵活的自主管理能力。"
       },
       {
         title: "Studio Notes",
-        description: "一个写作和研究空间，用来承接产品思考、工程笔记和数字出版实验。",
+        description: "一个围绕 Markdown、RSS 和长期归档组织起来的写作空间，用来沉淀开发过程中的判断、笔记和实验。",
         href: "#",
+        source: "GitHub",
+        sourceLabel: "公开仓库",
+        kind: "写作系统 / 知识库",
         stack: ["Markdown", "RSS", "SEO"],
-        outcome: "把进行中的工作逐步沉淀成长期有价值的内容。"
+        highlights: ["文章、随笔和技术记录可以统一发布", "适合和个人主页、订阅源互相打通", "强调可检索性和长期维护"],
+        outcome: "把进行中的工作逐步沉淀成可公开、可检索、可复用的长期内容。"
       },
       {
-        title: "Northwind Console",
-        description: "一个结构化的后台体验，用来审阅内容质量、流程状态和上线准备度。",
+        title: "Ops Console",
+        description: "一个偏内部工作流的后台实验，用来检查部署状态、内容流程和一些日常运维动作是否可预测。",
         href: "#",
-        stack: ["Next.js", "Design Systems", "APIs"],
-        outcome: "让运营和审核流程更清楚，也减少跨团队交接中的错误。"
+        source: "Gitea",
+        sourceLabel: "自建实例",
+        kind: "后台工具 / 工作流",
+        stack: ["Next.js", "APIs", "Automation"],
+        highlights: ["更适合放在自建代码平台中持续迭代", "聚焦内部效率而不是公开展示", "便于和自托管服务联动"],
+        outcome: "让偏内部的运维与内容流程也有清楚、可复用的工具界面。"
       }
     ],
     samplePosts: [
@@ -275,8 +299,7 @@ const copy: Record<LocaleCode, SiteCopy> = {
         "I build products shaped by structure, performance, and thoughtful communication, then turn the work into durable writing.",
       location: "Shanghai / Remote",
       email: "hello@example.com",
-      intro:
-        "This site acts like a personal basecamp: a quick way to understand what I make, what I care about, and what I have been writing lately.",
+      intro: "I build products, write code, and keep notes along the way.",
       longBio:
         "I care most about the stretch where strategy truly meets execution. In practice that means clarifying product direction, building resilient frontend systems, and documenting the reasoning so both the team and future me can move faster with more confidence.",
       principles: [
@@ -304,31 +327,30 @@ const copy: Record<LocaleCode, SiteCopy> = {
       stayConnected: "Stay connected",
       pages: "Pages",
       contact: "Contact",
-      recentWritingNote:
-        "This area is already wired to a data layer, so we can switch to your real RSS feed later without changing the page structure."
+      recentWritingNote: ""
     },
     home: {
       eyebrow: "Personal homepage",
       aboutEyebrow: "About",
-      aboutTitle: "A quick read on who I am before the full profile page",
+      aboutTitle: "About me",
       focusEyebrow: "Focus",
       focusTitle: "The areas I keep investing in most consistently",
       projectsEyebrow: "Selected projects",
-      projectsTitle: "Featured work now, with room to expand into deeper case studies later",
+      projectsTitle: "Projects on GitHub and self-hosted Gitea",
+      projectsNote: "",
       blogEyebrow: "From the blog",
-      blogTitle: "Recent writing on the homepage, full archive on its own page"
+      blogTitle: "Recent writing"
     },
     about: {
       title: "About",
-      lead: "This page expands the summary from the homepage and gives more room to explain who you are, how you work, and what you are good at.",
+      lead: "I care about product thinking, frontend systems, performance, and writing.",
       focusEyebrow: "Focus",
       focusTitle: "The areas I keep sharpening and investing in over time",
       overviewEyebrow: "Overview",
       overviewTitle: "Thoughtful communication backed by solid systems",
       principlesEyebrow: "Principles",
       principlesTitle: "A few things I try to stay consistent about",
-      principlesBody:
-        "A strong personal site does more than list facts. It helps people understand what kind of work you are suited for and how you tend to approach it.",
+      principlesBody: "I try to pair clear communication with reliable systems.",
       capabilitiesEyebrow: "Capabilities",
       capabilitiesTitle: "Skills, methods, and tools I keep close",
       snapshotLabel: "Snapshot",
@@ -338,15 +360,16 @@ const copy: Record<LocaleCode, SiteCopy> = {
     },
     projectsPage: {
       title: "Projects",
-      lead: "A dedicated project page gives the work room to breathe. For now it uses fuller summary cards, and later any project can grow into a case study."
+      lead: "Most projects live on GitHub or a self-hosted Gitea instance.",
+      note: ""
     },
     blog: {
       title: "Writing and notes",
-      lead: "This page is already structured for RSS-driven article cards. Once your feed is connected, it becomes the bridge between your personal homepage and your main writing site."
+      lead: "Notes on engineering, product work, and day-to-day thinking."
     },
     daily: {
       title: "Daily notes",
-      lead: "This page holds lighter and more immediate updates. Compared with blog posts, it works better for quick thoughts, links, images, and small fragments from daily life."
+      lead: "Lighter, more immediate updates."
     },
     skills: [
       "Frontend Engineering",
@@ -387,36 +410,68 @@ const copy: Record<LocaleCode, SiteCopy> = {
     ],
     projects: [
       {
-        title: "Project Atlas",
+        title: "Personal Basecamp",
         description:
-          "A content-driven platform focused on page speed, resilient architecture, and a calmer editorial workflow.",
+          "A personal homepage and publishing basecamp that connects profile, projects, writing, and lighter daily updates through one coherent front door.",
         href: "#",
-        stack: ["Astro", "TypeScript", "Tailwind"],
-        outcome: "Improved publishing flow while establishing a stronger performance baseline."
+        source: "GitHub",
+        sourceLabel: "Public repo",
+        kind: "Personal site / content system",
+        stack: ["Astro", "TypeScript", "CSS"],
+        highlights: [
+          "Shared content model across bilingual pages",
+          "Expandable homepage sections for projects, notes, and feeds",
+          "A clean base for RSS, case studies, and deployment workflows"
+        ],
+        outcome: "Brings personal presentation, content distribution, and future expansion into one maintainable project."
       },
       {
-        title: "Signal Board",
+        title: "Forge Mirror",
         description:
-          "An internal dashboard that turns noisy metrics into clearer business signals through stronger hierarchy.",
+          "A code-hosting setup and workflow for keeping personal projects across GitHub and a self-hosted Gitea instance without losing control of history or deployment paths.",
         href: "#",
-        stack: ["React", "Node.js", "Charts"],
-        outcome: "Reduced the effort needed to interpret important operational metrics."
+        source: "Gitea",
+        sourceLabel: "Self-hosted",
+        kind: "Code hosting / infrastructure",
+        stack: ["Gitea", "Git", "CI/CD"],
+        highlights: [
+          "Separates public showcase repos from self-managed infrastructure",
+          "Preserves full git history and mirroring flexibility",
+          "Leaves room for custom automation and self-deployment"
+        ],
+        outcome: "Avoids depending on a single platform while keeping repository management flexible."
       },
       {
         title: "Studio Notes",
         description:
-          "A writing and research space for product thinking, engineering notes, and digital publishing experiments.",
+          "A Markdown-first writing space for product thinking, engineering notes, and long-term publishing experiments.",
         href: "#",
+        source: "GitHub",
+        sourceLabel: "Public repo",
+        kind: "Writing system / knowledge base",
         stack: ["Markdown", "RSS", "SEO"],
-        outcome: "Created a lightweight way to turn active work into durable public writing."
+        highlights: [
+          "Unifies essays, notes, and reference material in one flow",
+          "Fits naturally with feeds and personal-site distribution",
+          "Optimized for retrieval and long-term maintenance"
+        ],
+        outcome: "Turns active work into public writing that stays searchable and useful over time."
       },
       {
-        title: "Northwind Console",
+        title: "Ops Console",
         description:
-          "A structured admin experience for reviewing content quality, workflow status, and release readiness.",
+          "An internal-facing admin experiment for checking deployment state, content workflow, and recurring operations work.",
         href: "#",
-        stack: ["Next.js", "Design Systems", "APIs"],
-        outcome: "Made operator workflows clearer and reduced mistakes during cross-team handoffs."
+        source: "Gitea",
+        sourceLabel: "Self-hosted",
+        kind: "Internal tool / workflow",
+        stack: ["Next.js", "APIs", "Automation"],
+        highlights: [
+          "Better suited to continuous iteration on a self-hosted forge",
+          "Focused on internal leverage rather than public presentation",
+          "Can integrate closely with self-managed services"
+        ],
+        outcome: "Makes internal operations and content workflows easier to understand and reuse."
       }
     ],
     samplePosts: [
