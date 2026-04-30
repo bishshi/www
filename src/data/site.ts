@@ -106,11 +106,11 @@ export const locales: LocaleCode[] = ["zh-cn", "en"];
 const copy: Record<LocaleCode, SiteCopy> = {
   "zh-cn": {
     site: {
-      name: "你的名字",
+      name: "Biss",
       title: "开发者、构建者、写作者",
-      description: "我做讲究结构、性能和表达的产品，也会把思考整理成长期有价值的文字。",
-      location: "上海 / Remote",
-      email: "hello@example.com",
+      description: "随心所欲地构建产品，同时把工作转化成有价值的长期内容。",
+      location: "山西 / Remote",
+      email: "bishsh2006@outlook.com",
       intro: "这里像我的个人基站。你可以快速了解我在做什么、重视什么，以及最近写了哪些内容。",
       longBio:
         "我比较在意策略和执行真正接上的那一段。通常这意味着把产品方向讲清楚，把前端系统搭稳，也把过程中的判断和经验写下来，让团队和未来的自己都更容易接手。",
@@ -139,7 +139,7 @@ const copy: Record<LocaleCode, SiteCopy> = {
       stayConnected: "保持联系",
       pages: "页面",
       contact: "联系方式",
-      recentWritingNote: "这里已经接好了数据层，后面只要补上 RSS 地址，就能直接切到真实文章。"
+      recentWritingNote: "无"
     },
     home: {
       eyebrow: "个人主页",
