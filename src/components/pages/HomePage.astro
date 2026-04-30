@@ -95,6 +95,7 @@ const featuredSkills = skills.slice(0, 4);
         <div>
           <p class="eyebrow">{home.projectsEyebrow}</p>
           <h2>{home.projectsTitle}</h2>
+          {home.projectsNote && <p class="section-note">{home.projectsNote}</p>}
         </div>
         <a class="section-link" href={locale === "zh-cn" ? "/projects" : "/en/projects"}>
           {common.viewAllProjects}
@@ -103,12 +104,20 @@ const featuredSkills = skills.slice(0, 4);
       <div class="project-grid project-grid--two">
         {featuredProjects.map((project) => (
           <article class="project-card">
+            <p class="project-meta">
+              <span class="project-source">{project.source}</span>
+              <span>{project.sourceLabel}</span>
+              <span>{project.kind}</span>
+            </p>
             <div class="project-topline">
               <h3>{project.title}</h3>
               <a href={project.href}>{common.viewProject}</a>
             </div>
             <p>{project.description}</p>
             <p class="project-outcome">{project.outcome}</p>
+            <ul class="project-highlights">
+              {project.highlights.slice(0, 2).map((item) => <li>{item}</li>)}
+            </ul>
             <div class="project-tags">
               {project.stack.map((item) => <span>{item}</span>)}
             </div>
@@ -122,7 +131,7 @@ const featuredSkills = skills.slice(0, 4);
         <div>
           <p class="eyebrow">{home.blogEyebrow}</p>
           <h2>{home.blogTitle}</h2>
-          <p class="section-note">{common.recentWritingNote}</p>
+          {common.recentWritingNote && <p class="section-note">{common.recentWritingNote}</p>}
         </div>
         <a class="section-link" href={locale === "zh-cn" ? "/blog" : "/en/blog"}>
           {common.openBlogPage}

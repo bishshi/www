@@ -10,6 +10,13 @@
   --accent: #b85c38;
   --accent-deep: #8e4123;
   --shadow: 0 24px 80px rgba(32, 23, 15, 0.08);
+  --font-body: "IBM Plex Sans", sans-serif;
+  --font-display: "Fraunces", serif;
+}
+
+html[lang="zh-CN"] {
+  --font-body: "STDongGuanTi", "IBM Plex Sans", sans-serif;
+  --font-display: "STDongGuanTi", "Fraunces", serif;
 }
 
 * {
@@ -24,7 +31,7 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--text);
-  font-family: "IBM Plex Sans", sans-serif;
+  font-family: var(--font-body);
   background:
     radial-gradient(circle at top left, rgba(184, 92, 56, 0.18), transparent 32%),
     radial-gradient(circle at right 20%, rgba(119, 159, 161, 0.2), transparent 24%),
@@ -91,7 +98,7 @@ a {
   border: 1px solid var(--line);
   border-radius: 18px;
   background: rgba(255, 253, 249, 0.72);
-  font-family: "Fraunces", serif;
+  font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 700;
 }
@@ -244,7 +251,7 @@ a {
 .section-heading h2,
 .post-card h3,
 .project-card h3 {
-  font-family: "Fraunces", serif;
+  font-family: var(--font-display);
 }
 
 .hero h1 {
@@ -461,10 +468,44 @@ a {
   line-height: 1.75;
 }
 
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.project-meta span {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.project-source {
+  background: rgba(184, 92, 56, 0.12);
+  color: var(--accent-deep);
+  border-color: rgba(184, 92, 56, 0.18);
+}
+
 .project-outcome {
   margin-top: 1rem;
   padding-left: 1rem;
   border-left: 3px solid rgba(184, 92, 56, 0.22);
+}
+
+.project-highlights {
+  margin: 1rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  line-height: 1.75;
 }
 
 .project-tags {
@@ -574,7 +615,7 @@ a {
 }
 
 .daily-meta strong {
-  font-family: "Fraunces", serif;
+  font-family: var(--font-display);
   font-size: 1.1rem;
 }
 
@@ -678,7 +719,7 @@ a {
 
 .page-intro h1 {
   margin: 0;
-  font-family: "Fraunces", serif;
+  font-family: var(--font-display);
   font-size: clamp(3rem, 7vw, 5rem);
   line-height: 0.94;
 }
@@ -704,7 +745,7 @@ a {
 
 .feature-card h3 {
   margin: 0;
-  font-family: "Fraunces", serif;
+  font-family: var(--font-display);
   font-size: 1.45rem;
 }
 
@@ -754,7 +795,7 @@ a {
 
 .footer-title {
   margin: 0;
-  font-family: "Fraunces", serif;
+  font-family: var(--font-display);
   font-size: 2rem;
 }
 
@@ -858,7 +899,8 @@ a {
   .project-topline,
   .post-meta,
   .meta-list li,
-  .daily-meta {
+  .daily-meta,
+  .project-meta {
     flex-direction: column;
     align-items: flex-start;
   }
