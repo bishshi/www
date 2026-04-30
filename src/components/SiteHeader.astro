@@ -23,24 +23,70 @@ const site = copy.site;
       </span>
     </a>
 
-    <nav class="site-nav" aria-label="Primary">
-      {copy.navigation.map((item) => (
-        <a
-          class:list={["nav-link", currentPath === getPageUrl(locale, item.key) && "is-active"]}
-          href={getPageUrl(locale, item.key)}
-        >
-          {item.label}
-        </a>
-      ))}
-    </nav>
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-menu"
+      aria-label="Open navigation menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
 
-    <div class="locale-switcher" aria-label="Language switcher">
-      <a class:list={["locale-link", locale === "zh-cn" && "is-active"]} href={getPageUrl("zh-cn", page)}>
-        中文
-      </a>
-      <a class:list={["locale-link", locale === "en" && "is-active"]} href={getPageUrl("en", page)}>
-        EN
-      </a>
+    <div class="header-actions" id="site-menu">
+      <nav class="site-nav" aria-label="Primary">
+        {copy.navigation.map((item) => (
+          <a
+            class:list={["nav-link", currentPath === getPageUrl(locale, item.key) && "is-active"]}
+            href={getPageUrl(locale, item.key)}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="locale-switcher" aria-label="Language switcher">
+        <a class:list={["locale-link", locale === "zh-cn" && "is-active"]} href={getPageUrl("zh-cn", page)}>
+          中文
+        </a>
+        <a class:list={["locale-link", locale === "en" && "is-active"]} href={getPageUrl("en", page)}>
+          EN
+        </a>
+      </div>
     </div>
   </div>
 </header>
+
+<script is:inline>
+  const syncMobileMenus = () => {
+    document.querySelectorAll(".site-header").forEach((header) => {
+      const toggle = header.querySelector(".nav-toggle");
+      if (!(toggle instanceof HTMLButtonElement) || toggle.dataset.bound === "true") return;
+
+      toggle.dataset.bound = "true";
+
+      const closeMenu = () => {
+        header.classList.remove("is-menu-open");
+        toggle.setAttribute("aria-expanded", "false");
+      };
+
+      toggle.addEventListener("click", () => {
+        const isOpen = header.classList.toggle("is-menu-open");
+        toggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      header.querySelectorAll(".site-nav a, .locale-switcher a").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 640) closeMenu();
+      });
+    });
+  };
+
+  syncMobileMenus();
+  document.addEventListener("astro:page-load", syncMobileMenus);
+</script>
