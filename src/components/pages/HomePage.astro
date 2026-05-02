@@ -1,6 +1,7 @@
 ---
 import MainLayout from "../../layouts/MainLayout.astro";
 import { getSiteCopy, type LocaleCode } from "../../data/site";
+import { getDailyItems } from "../../lib/daily";
 import { getRecentPosts } from "../../lib/rss";
 import { formatDate } from "../../lib/format";
 
@@ -13,9 +14,15 @@ const copy = getSiteCopy(locale);
 const { site, common, home, focusAreas, projects, skills } = copy;
 
 const posts = (await getRecentPosts(locale)).slice(0, 3);
+const dailyItems = (await getDailyItems(locale)).slice(0, 3);
 const featuredProjects = projects.slice(0, 2);
 const featuredFocus = focusAreas.slice(0, 2);
 const featuredSkills = skills.slice(0, 4);
+
+const getDailySnippet = (value: string) => {
+  const limit = locale === "zh-cn" ? 72 : 120;
+  return value.length > limit ? `${value.slice(0, limit).trim()}...` : value;
+};
 ---
 
 <MainLayout title={`${site.name} | ${common.homeLabel}`} description={site.description} locale={locale} page="home">
@@ -123,6 +130,50 @@ const featuredSkills = skills.slice(0, 4);
               {project.stack.map((item) => <span>{item}</span>)}
             </div>
           </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading section-heading--with-link">
+        <div>
+          <p class="eyebrow">{home.dailyEyebrow}</p>
+          <h2>{home.dailyTitle}</h2>
+          {home.dailyNote && <p class="section-note">{home.dailyNote}</p>}
+        </div>
+        <a class="section-link" href={locale === "zh-cn" ? "/daily" : "/en/daily"}>
+          {common.openDailyPage}
+        </a>
+      </div>
+      <div class="daily-preview-grid">
+        {dailyItems.map((item) => (
+          <a
+            class:list={["daily-preview-card", item.images.length === 0 && "daily-preview-card--text"]}
+            href={item.href}
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            {item.images[0] && (
+              <div class="daily-preview-image">
+                <img
+                  src={item.images[0].url}
+                  alt={item.images[0].alt}
+                  loading="lazy"
+                  width={item.images[0].width}
+                  height={item.images[0].height}
+                />
+              </div>
+            )}
+            <div class="daily-preview-body">
+              <p class="daily-preview-meta">
+                <span>{item.username}</span>
+                <time datetime={new Date(item.createdAt * 1000).toISOString()}>
+                  {formatDate(new Date(item.createdAt * 1000).toISOString(), locale)}
+                </time>
+              </p>
+              <p>{getDailySnippet(item.contentText)}</p>
+            </div>
+          </a>
         ))}
       </div>
     </section>

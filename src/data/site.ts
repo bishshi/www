@@ -50,6 +50,7 @@ export type SiteCopy = {
     openFocusInAbout: string;
     viewAllProjects: string;
     openBlogPage: string;
+    openDailyPage: string;
     exploreProfile: string;
     readRecentPosts: string;
     viewProject: string;
@@ -67,6 +68,9 @@ export type SiteCopy = {
     projectsEyebrow: string;
     projectsTitle: string;
     projectsNote: string;
+    dailyEyebrow: string;
+    dailyTitle: string;
+    dailyNote: string;
     blogEyebrow: string;
     blogTitle: string;
   };
@@ -113,17 +117,15 @@ const copy: Record<LocaleCode, SiteCopy> = {
   "zh-cn": {
     site: {
       name: "Biss",
-      title: "开发者、构建者、写作者",
+      title: "AI使用者",
       description: "随心所欲地构建产品，同时把工作转化成有价值的长期内容。",
       location: "山西 / Remote",
       email: "bishsh2006@outlook.com",
-      intro: "我在做产品、写代码，也持续写作和记录。",
+      intro: "最近在学习新技能",
       longBio:
         "我比较在意策略和执行真正接上的那一段。通常这意味着把产品方向讲清楚，把前端系统搭稳，也把过程中的判断和经验写下来，让团队和未来的自己都更容易接手。",
       principles: [
-        "用结构把复杂的问题讲清楚。",
-        "把性能当作体验的一部分，而不是最后再补。",
-        "把写作和文档当成放大判断力的工具。"
+          "化繁为简，让复杂的工作更容易理解。",
       ]
     },
     navigation: [
@@ -139,6 +141,7 @@ const copy: Record<LocaleCode, SiteCopy> = {
       openFocusInAbout: "在个人主页中查看重点方向",
       viewAllProjects: "查看全部项目",
       openBlogPage: "打开博客页",
+      openDailyPage: "查看全部日常",
       exploreProfile: "进入个人主页",
       readRecentPosts: "查看最近文章",
       viewProject: "查看",
@@ -156,6 +159,9 @@ const copy: Record<LocaleCode, SiteCopy> = {
       projectsEyebrow: "精选项目",
       projectsTitle: "GitHub 和自建 Gitea 上的一些项目",
       projectsNote: "",
+      dailyEyebrow: "日常动态",
+      dailyTitle: "最近的一些即时记录",
+      dailyNote: "",
       blogEyebrow: "博客文章",
       blogTitle: "最近更新"
     },
@@ -209,9 +215,9 @@ const copy: Record<LocaleCode, SiteCopy> = {
     ],
     projects: [
       {
-        title: "Personal Basecamp",
+        title: "本网站",
         description: "个人主页与内容基站，既承接公开展示，也作为博客、项目和日常记录之间的统一入口。",
-        href: "#",
+        href: "https://github.com/bishshi/www",
         source: "GitHub",
         sourceLabel: "公开仓库",
         kind: "个人站点 / 内容系统",
@@ -220,37 +226,15 @@ const copy: Record<LocaleCode, SiteCopy> = {
         outcome: "把个人展示、内容分发和后续扩展的基础设施放在同一个项目里。"
       },
       {
-        title: "Forge Mirror",
-        description: "一套把个人项目同时维护在 GitHub 和自建 Gitea 上的代码托管与同步实践，方便区分公开展示与自主管理。",
-        href: "#",
+        title: "OpenCV学习记录",
+        description: "记录我学习OpenCV的过程和心得。",
+        href: "https://git.biss.click/biss/opencv-learning",
         source: "Gitea",
         sourceLabel: "自建实例",
         kind: "代码托管 / 基础设施",
         stack: ["Gitea", "Git", "CI/CD"],
-        highlights: ["公共项目与私有项目分层管理", "保留完整 git 历史与镜像能力", "为自部署和自动化脚本留出空间"],
+        highlights: ["没有什么特色，只是记录学习罢了"],
         outcome: "让项目托管不只依赖单一平台，同时也保留更灵活的自主管理能力。"
-      },
-      {
-        title: "Studio Notes",
-        description: "一个围绕 Markdown、RSS 和长期归档组织起来的写作空间，用来沉淀开发过程中的判断、笔记和实验。",
-        href: "#",
-        source: "GitHub",
-        sourceLabel: "公开仓库",
-        kind: "写作系统 / 知识库",
-        stack: ["Markdown", "RSS", "SEO"],
-        highlights: ["文章、随笔和技术记录可以统一发布", "适合和个人主页、订阅源互相打通", "强调可检索性和长期维护"],
-        outcome: "把进行中的工作逐步沉淀成可公开、可检索、可复用的长期内容。"
-      },
-      {
-        title: "Ops Console",
-        description: "一个偏内部工作流的后台实验，用来检查部署状态、内容流程和一些日常运维动作是否可预测。",
-        href: "#",
-        source: "Gitea",
-        sourceLabel: "自建实例",
-        kind: "后台工具 / 工作流",
-        stack: ["Next.js", "APIs", "Automation"],
-        highlights: ["更适合放在自建代码平台中持续迭代", "聚焦内部效率而不是公开展示", "便于和自托管服务联动"],
-        outcome: "让偏内部的运维与内容流程也有清楚、可复用的工具界面。"
       }
     ],
     samplePosts: [
@@ -321,6 +305,7 @@ const copy: Record<LocaleCode, SiteCopy> = {
       openFocusInAbout: "See focus areas in About",
       viewAllProjects: "View all projects",
       openBlogPage: "Open blog page",
+      openDailyPage: "View all daily notes",
       exploreProfile: "Explore profile",
       readRecentPosts: "Read recent posts",
       viewProject: "View",
@@ -338,6 +323,9 @@ const copy: Record<LocaleCode, SiteCopy> = {
       projectsEyebrow: "Selected projects",
       projectsTitle: "Projects on GitHub and self-hosted Gitea",
       projectsNote: "",
+      dailyEyebrow: "Daily notes",
+      dailyTitle: "Recent lighter updates",
+      dailyNote: "Small thoughts, fragments, and field notes, refreshed through ISR.",
       blogEyebrow: "From the blog",
       blogTitle: "Recent writing"
     },
