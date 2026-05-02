@@ -62,6 +62,10 @@ a {
   padding: 2rem 0 4rem;
 }
 
+main.page-shell {
+  padding-top: 0.75rem;
+}
+
 .page-shell--header {
   display: flex;
   align-items: center;
@@ -208,7 +212,7 @@ a {
   grid-template-columns: 1.5fr 0.9fr;
   gap: 1.5rem;
   align-items: stretch;
-  padding: 3rem 0 2rem;
+  padding: 1.25rem 0 2rem;
 }
 
 .hero-copy,
@@ -352,6 +356,43 @@ a {
   color: var(--muted);
 }
 
+.contact-icon-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.contact-icon-list a {
+  display: inline-grid;
+  place-items: center;
+  width: 2.45rem;
+  height: 2.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--muted);
+  font-size: 1rem;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.contact-icon-list a:hover {
+  transform: translateY(-2px);
+  border-color: rgba(184, 92, 56, 0.34);
+  background: rgba(184, 92, 56, 0.1);
+  color: var(--accent-deep);
+}
+
+.contact-icon-list--footer {
+  justify-content: flex-start;
+  margin-bottom: 1rem;
+}
+
 .panel {
   margin-top: 1.5rem;
   padding: 1.5rem;
@@ -384,6 +425,7 @@ a {
 .chip-grid,
 .project-grid,
 .post-grid,
+.daily-preview-grid,
 .feature-grid,
 .stack-grid,
 .daily-grid {
@@ -411,8 +453,15 @@ a {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.post-grid,
+.daily-preview-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+
 .project-card,
 .post-card,
+.daily-preview-card,
 .feature-card,
 .info-card {
   position: relative;
@@ -432,10 +481,84 @@ a {
   flex-direction: column;
 }
 
+.daily-preview-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+}
+
+.post-grid .post-card,
+.daily-preview-grid .daily-preview-card {
+  height: auto;
+}
+
+.daily-preview-card--text {
+  background:
+    radial-gradient(circle at top right, rgba(184, 92, 56, 0.08), transparent 42%),
+    var(--surface-strong);
+}
+
 .project-card:hover,
-.post-card:hover {
+.post-card:hover,
+.daily-preview-card:hover {
   border-color: rgba(184, 92, 56, 0.38);
   box-shadow: 0 18px 40px rgba(32, 23, 15, 0.08);
+}
+
+.daily-preview-image {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(184, 92, 56, 0.16), rgba(119, 159, 161, 0.12)),
+    rgba(255, 248, 242, 0.8);
+}
+
+.daily-preview-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms ease;
+}
+
+.daily-preview-card:hover .daily-preview-image img {
+  transform: scale(1.035);
+}
+
+.daily-preview-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.15rem;
+}
+
+.daily-preview-body > p:last-child {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.75;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.daily-preview-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin: 0;
+  color: var(--accent-deep);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.daily-preview-meta time {
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .project-topline,
@@ -543,6 +666,18 @@ a {
 
 .post-meta {
   margin-bottom: 1rem;
+}
+
+.post-card h3 {
+  line-height: 1.25;
+}
+
+.post-card > p:last-child {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-bottom: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
 }
 
 .post-meta time {
@@ -732,7 +867,7 @@ a {
 }
 
 .page-intro {
-  padding: 3rem 0 1rem;
+  padding: 1.25rem 0 1rem;
 }
 
 .page-intro h1 {
@@ -843,6 +978,7 @@ a {
   .feature-grid,
   .project-grid,
   .post-grid,
+  .daily-preview-grid,
   .split-panel,
   .footer-grid,
   .section-heading--with-link {
@@ -921,6 +1057,11 @@ a {
   .project-meta {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .contact-icon-list {
+    width: 100%;
+    justify-content: flex-start;
   }
 
   .daily-card {
