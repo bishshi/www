@@ -26,7 +26,19 @@ const site = copy.site;
     </div>
     <div>
       <p class="footer-label">{copy.common.contact}</p>
-      <a class="footer-mail" href={`mailto:${site.email}`}>{site.email}</a>
+      <div class="contact-icon-list contact-icon-list--footer">
+        {site.contacts.map((contact) => (
+          <a
+            href={contact.href}
+            target={contact.href.startsWith("http") ? "_blank" : undefined}
+            rel={contact.href.startsWith("http") ? "noreferrer noopener" : undefined}
+            aria-label={`${contact.label}: ${contact.value}`}
+            title={contact.value}
+          >
+            <i class={contact.icon} aria-hidden="true"></i>
+          </a>
+        ))}
+      </div>
       <p class="footer-copy">{site.location}</p>
     </div>
   </div>

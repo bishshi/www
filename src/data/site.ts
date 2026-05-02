@@ -32,6 +32,13 @@ export type PostCard = {
   coverImage?: string;
 };
 
+export type ContactLink = {
+  label: string;
+  value: string;
+  href: string;
+  icon: string;
+};
+
 export type SiteCopy = {
   site: {
     name: string;
@@ -39,6 +46,7 @@ export type SiteCopy = {
     description: string;
     location: string;
     email: string;
+    contacts: ContactLink[];
     intro: string;
     longBio: string;
     principles: string[];
@@ -121,6 +129,26 @@ const copy: Record<LocaleCode, SiteCopy> = {
       description: "随心所欲地构建产品，同时把工作转化成有价值的长期内容。",
       location: "山西 / Remote",
       email: "bishsh2006@outlook.com",
+      contacts: [
+        {
+          label: "邮箱",
+          value: "bishsh2006@outlook.com",
+          href: "mailto:bishsh2006@outlook.com",
+          icon: "fa-solid fa-envelope"
+        },
+        {
+          label: "GitHub",
+          value: "@bishshi",
+          href: "https://github.com/bishshi",
+          icon: "fa-brands fa-github"
+        },
+        {
+          label: "Gitea",
+          value: "git.biss.click/biss",
+          href: "https://git.biss.click/biss",
+          icon: "fa-brands fa-git-alt"
+        }
+      ],
       intro: "最近在学习新技能",
       longBio:
         "我比较在意策略和执行真正接上的那一段。通常这意味着把产品方向讲清楚，把前端系统搭稳，也把过程中的判断和经验写下来，让团队和未来的自己都更容易接手。",
@@ -282,7 +310,27 @@ const copy: Record<LocaleCode, SiteCopy> = {
       description:
         "I build products shaped by structure, performance, and thoughtful communication, then turn the work into durable writing.",
       location: "Shanghai / Remote",
-      email: "hello@example.com",
+      email: "bishsh2006@outlook.com",
+      contacts: [
+        {
+          label: "Email",
+          value: "bishsh2006@outlook.com",
+          href: "mailto:bishsh2006@outlook.com",
+          icon: "fa-solid fa-envelope"
+        },
+        {
+          label: "GitHub",
+          value: "@bishshi",
+          href: "https://github.com/bishshi",
+          icon: "fa-brands fa-github"
+        },
+        {
+          label: "Gitea",
+          value: "git.biss.click/biss",
+          href: "https://git.biss.click/biss",
+          icon: "fa-brands fa-git-alt"
+        }
+      ],
       intro: "I build products, write code, and keep notes along the way.",
       longBio:
         "I care most about the stretch where strategy truly meets execution. In practice that means clarifying product direction, building resilient frontend systems, and documenting the reasoning so both the team and future me can move faster with more confidence.",

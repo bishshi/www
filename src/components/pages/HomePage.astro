@@ -51,8 +51,20 @@ const getDailySnippet = (value: string) => {
             <strong>{site.location}</strong>
           </li>
           <li>
-            <span>Email</span>
-            <strong>{site.email}</strong>
+            <span>{common.contact}</span>
+            <div class="contact-icon-list">
+              {site.contacts.map((contact) => (
+                <a
+                  href={contact.href}
+                  target={contact.href.startsWith("http") ? "_blank" : undefined}
+                  rel={contact.href.startsWith("http") ? "noreferrer noopener" : undefined}
+                  aria-label={`${contact.label}: ${contact.value}`}
+                  title={contact.value}
+                >
+                  <i class={contact.icon} aria-hidden="true"></i>
+                </a>
+              ))}
+            </div>
           </li>
         </ul>
       </aside>

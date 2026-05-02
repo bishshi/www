@@ -356,6 +356,43 @@ main.page-shell {
   color: var(--muted);
 }
 
+.contact-icon-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.contact-icon-list a {
+  display: inline-grid;
+  place-items: center;
+  width: 2.45rem;
+  height: 2.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--muted);
+  font-size: 1rem;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.contact-icon-list a:hover {
+  transform: translateY(-2px);
+  border-color: rgba(184, 92, 56, 0.34);
+  background: rgba(184, 92, 56, 0.1);
+  color: var(--accent-deep);
+}
+
+.contact-icon-list--footer {
+  justify-content: flex-start;
+  margin-bottom: 1rem;
+}
+
 .panel {
   margin-top: 1.5rem;
   padding: 1.5rem;
@@ -1020,6 +1057,11 @@ main.page-shell {
   .project-meta {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .contact-icon-list {
+    width: 100%;
+    justify-content: flex-start;
   }
 
   .daily-card {
