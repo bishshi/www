@@ -14,7 +14,7 @@ const { blog, site } = copy;
 const posts = await getRecentPosts(locale);
 ---
 
-<MainLayout title={`${site.name} | ${blog.title}`} description={site.description} locale={locale} page="blog">
+<MainLayout title={`${site.name} | ${blog.title}`} description={blog.lead} locale={locale} page="blog">
   <main class="page-shell">
     <section class="page-intro">
       <p class="eyebrow">Blog</p>
@@ -22,8 +22,9 @@ const posts = await getRecentPosts(locale);
       <p class="page-lead">{blog.lead}</p>
     </section>
 
-    <section class="post-grid post-grid--stacked">
-      {posts.map((post) => (
+    {posts.length > 0 ? (
+      <section class="post-grid post-grid--stacked">
+        {posts.map((post) => (
         <a class="post-card post-card--large" href={post.href}>
           {post.coverImage && (
             <div class="post-cover post-cover--large">
@@ -37,7 +38,10 @@ const posts = await getRecentPosts(locale);
           <h3>{post.title}</h3>
           <p>{post.summary}</p>
         </a>
-      ))}
-    </section>
+        ))}
+      </section>
+    ) : (
+      <p class="empty-state empty-state--page">{blog.emptyText}</p>
+    )}
   </main>
 </MainLayout>

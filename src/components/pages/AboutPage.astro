@@ -11,7 +11,7 @@ const copy = getSiteCopy(locale);
 const { about, site, skills } = copy;
 ---
 
-<MainLayout title={`${site.name} | ${about.title}`} description={site.description} locale={locale} page="about">
+<MainLayout title={`${site.name} | ${about.title}`} description={about.lead} locale={locale} page="about">
   <main class="page-shell">
     <section class="page-intro">
       <p class="eyebrow">{about.title}</p>

@@ -1,6 +1,6 @@
 # Personal Homepage
 
-A personal homepage scaffold built with Astro and Tailwind CSS.
+A bilingual personal homepage for Biss, built with Astro and Tailwind CSS.
 
 ## Commands
 
@@ -13,14 +13,13 @@ npm run dev
 
 ```text
 src/
-  data/       Site content and placeholder cards
+  data/       Shared bilingual site content
   layouts/    Shared page layout
-  lib/        RSS data layer placeholder
+  lib/        RSS, daily feed, formatting, and cache helpers
   pages/      Astro pages
   styles/     Global styles
 ```
 
-## RSS Integration
+## Content Integration
 
-The homepage already includes a `getRecentPosts()` data layer in `src/lib/rss.ts`.
-Once the RSS feed URL is ready, replace the placeholder data there with a real fetch/parser flow.
+Blog posts are loaded from `https://blog.biss.click/rss.xml`, while daily notes are loaded from the Memos-compatible API at `https://mm.biss.click`. If either service is unavailable, the site shows an honest unavailable state instead of fabricated fallback content.

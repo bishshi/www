@@ -22,7 +22,7 @@ const formatDateTime = (value: number) =>
   }).format(new Date(value * 1000));
 ---
 
-<MainLayout title={`${site.name} | ${daily.title}`} description={site.description} locale={locale} page="daily">
+<MainLayout title={`${site.name} | ${daily.title}`} description={daily.lead} locale={locale} page="daily">
   <main class="page-shell">
     <section class="page-intro">
       <p class="eyebrow">{daily.title}</p>
@@ -30,8 +30,9 @@ const formatDateTime = (value: number) =>
       <p class="page-lead">{daily.lead}</p>
     </section>
 
-    <section class="daily-grid">
-      {items.map((item) => (
+    {items.length > 0 ? (
+      <section class="daily-grid">
+        {items.map((item) => (
         <article
           class:list={[
             "daily-card",
@@ -85,7 +86,10 @@ const formatDateTime = (value: number) =>
             <span>{locale === "zh-cn" ? "查看原动态" : "Open original post"}</span>
           </div>
         </article>
-      ))}
-    </section>
+        ))}
+      </section>
+    ) : (
+      <p class="empty-state empty-state--page">{daily.emptyText}</p>
+    )}
   </main>
 </MainLayout>

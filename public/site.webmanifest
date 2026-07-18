@@ -1,0 +1,17 @@
+{
+  "name": "Biss — AI User & Builder",
+  "short_name": "Biss",
+  "description": "Biss 的个人主页、项目、博客与日常记录。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f1e8",
+  "theme_color": "#b85c38",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -157,8 +157,9 @@ const getDailySnippet = (value: string) => {
           {common.openDailyPage}
         </a>
       </div>
-      <div class="daily-preview-grid">
-        {dailyItems.map((item) => (
+      {dailyItems.length > 0 ? (
+        <div class="daily-preview-grid">
+          {dailyItems.map((item) => (
           <a
             class:list={["daily-preview-card", item.images.length === 0 && "daily-preview-card--text"]}
             href={item.href}
@@ -186,8 +187,11 @@ const getDailySnippet = (value: string) => {
               <p>{getDailySnippet(item.contentText)}</p>
             </div>
           </a>
-        ))}
-      </div>
+          ))}
+        </div>
+      ) : (
+        <p class="empty-state">{copy.daily.emptyText}</p>
+      )}
     </section>
 
     <section class="panel">
@@ -201,8 +205,9 @@ const getDailySnippet = (value: string) => {
           {common.openBlogPage}
         </a>
       </div>
-      <div class="post-grid">
-        {posts.map((post) => (
+      {posts.length > 0 ? (
+        <div class="post-grid">
+          {posts.map((post) => (
           <a class="post-card" href={post.href}>
             {post.coverImage && (
               <div class="post-cover">
@@ -216,8 +221,11 @@ const getDailySnippet = (value: string) => {
             <h3>{post.title}</h3>
             <p>{post.summary}</p>
           </a>
-        ))}
-      </div>
+          ))}
+        </div>
+      ) : (
+        <p class="empty-state">{copy.blog.emptyText}</p>
+      )}
     </section>
   </main>
 </MainLayout>

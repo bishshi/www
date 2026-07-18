@@ -1,8 +1,8 @@
 ---
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import type { LocaleCode } from "../data/site";
-import type { PageKey } from "../lib/i18n";
+import { getSiteCopy, type LocaleCode } from "../data/site";
+import { getPageUrl, type PageKey } from "../lib/i18n";
 
 type Props = {
   title?: string;
@@ -17,6 +17,55 @@ const {
   locale,
   page
 } = Astro.props;
+
+const siteCopy = getSiteCopy(locale).site;
+const siteUrl = Astro.site ?? new URL("https://www.biss.click");
+const canonicalUrl = new URL(getPageUrl(locale, page), siteUrl);
+const zhUrl = new URL(getPageUrl("zh-cn", page), siteUrl);
+const enUrl = new URL(getPageUrl("en", page), siteUrl);
+const socialImageUrl = new URL("/og-image.png", siteUrl);
+const language = locale === "zh-cn" ? "zh-CN" : "en";
+const ogLocale = locale === "zh-cn" ? "zh_CN" : "en_US";
+const alternateOgLocale = locale === "zh-cn" ? "en_US" : "zh_CN";
+const socialImageAlt = locale === "zh-cn" ? "Biss — AI 使用者与构建者" : "Biss — AI User & Builder";
+const sameAs = siteCopy.contacts
+  .map((contact) => contact.href)
+  .filter((href) => href.startsWith("https://"));
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteUrl.href}#person`,
+      name: siteCopy.name,
+      url: siteUrl.href,
+      description: siteCopy.description,
+      email: `mailto:${siteCopy.email}`,
+      jobTitle: siteCopy.title,
+      homeLocation: { "@type": "Place", name: siteCopy.location },
+      sameAs
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl.href}#website`,
+      url: siteUrl.href,
+      name: siteCopy.name,
+      description: siteCopy.description,
+      inLanguage: ["zh-CN", "en"],
+      publisher: { "@id": `${siteUrl.href}#person` }
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${canonicalUrl.href}#webpage`,
+      url: canonicalUrl.href,
+      name: title,
+      description,
+      inLanguage: language,
+      isPartOf: { "@id": `${siteUrl.href}#website` },
+      about: { "@id": `${siteUrl.href}#person` }
+    }
+  ]
+};
 ---
 
 <!doctype html>
@@ -25,7 +74,36 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="author" content={siteCopy.name} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#b85c38" />
     <title>{title}</title>
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={zhUrl} />
+    <link rel="alternate" type="application/rss+xml" title="Bi's Blog RSS" href="https://blog.biss.click/rss.xml" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={siteCopy.name} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={alternateOgLocale} />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:secure_url" content={socialImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageUrl} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

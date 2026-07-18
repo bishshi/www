@@ -8,6 +8,7 @@ const astroPrerenderEntrypoint = fileURLToPath(
 );
 
 export default defineConfig({
+  site: "https://www.biss.click",
   output: "server",
   adapter: vercel({
     functionPerRoute: true,

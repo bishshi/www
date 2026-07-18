@@ -47,36 +47,6 @@ function stripMarkup(content: string) {
   return content.replace(/\[(.*?)\]\((https?:\/\/[^\s)]+)\)/g, "$1").replace(/\s+/g, " ").trim();
 }
 
-function getFallbackDaily(locale: LocaleCode): DailyItem[] {
-  const zh: DailyItem[] = [
-    {
-      id: "daily-fallback-1",
-      href: `${DAILY_DETAIL_BASE_URL}/daily-fallback-1`,
-      contentHtml: "这里会展示你的日常动态。接口不可用时，会先回退到这个占位状态。",
-      contentText: "这里会展示你的日常动态。接口不可用时，会先回退到这个占位状态。",
-      username: "biss",
-      createdAt: Math.floor(Date.now() / 1000),
-      tags: ["占位"],
-      images: []
-    }
-  ];
-
-  const en: DailyItem[] = [
-    {
-      id: "daily-fallback-1",
-      href: `${DAILY_DETAIL_BASE_URL}/daily-fallback-1`,
-      contentHtml: "Your daily updates will appear here. This placeholder is used when the remote feed is unavailable.",
-      contentText: "Your daily updates will appear here. This placeholder is used when the remote feed is unavailable.",
-      username: "biss",
-      createdAt: Math.floor(Date.now() / 1000),
-      tags: ["Fallback"],
-      images: []
-    }
-  ];
-
-  return locale === "zh-cn" ? zh : en;
-}
-
 export async function getDailyItems(locale: LocaleCode): Promise<DailyItem[]> {
   try {
     const response = await fetch(DAILY_API_URL, {
@@ -129,7 +99,7 @@ export async function getDailyItems(locale: LocaleCode): Promise<DailyItem[]> {
       } satisfies DailyItem;
     });
   } catch (error) {
-    console.warn("Falling back to placeholder daily items because the remote feed could not be loaded.", error);
-    return getFallbackDaily(locale);
+    console.warn("Daily items are unavailable because the remote feed could not be loaded.", error);
+    return [];
   }
 }

@@ -107,15 +107,16 @@ export type SiteCopy = {
   blog: {
     title: string;
     lead: string;
+    emptyText: string;
   };
   daily: {
     title: string;
     lead: string;
+    emptyText: string;
   };
   skills: string[];
   focusAreas: FocusArea[];
   projects: Project[];
-  samplePosts: PostCard[];
 };
 
 export const defaultLocale: LocaleCode = "zh-cn";
@@ -125,7 +126,7 @@ const copy: Record<LocaleCode, SiteCopy> = {
   "zh-cn": {
     site: {
       name: "Biss",
-      title: "AI使用者",
+      title: "AI 使用者与构建者",
       description: "随心所欲地构建产品，同时把工作转化成有价值的长期内容。",
       location: "山西 / Remote",
       email: "bishsh2006@outlook.com",
@@ -217,11 +218,13 @@ const copy: Record<LocaleCode, SiteCopy> = {
     },
     blog: {
       title: "博客与随笔",
-      lead: "记录技术、产品和日常思考。"
+      lead: "记录技术、产品和日常思考。",
+      emptyText: "博客内容暂时无法加载，请稍后再试或直接访问 blog.biss.click。"
     },
     daily: {
       title: "日常动态",
-      lead: "一些更轻量、更即时的记录。"
+      lead: "一些更轻量、更即时的记录。",
+      emptyText: "日常动态暂时无法加载，请稍后再试。"
     },
     skills: ["前端工程", "TypeScript", "Astro", "系统设计", "开发体验与工具链", "技术写作"],
     focusAreas: [
@@ -250,7 +253,7 @@ const copy: Record<LocaleCode, SiteCopy> = {
         sourceLabel: "公开仓库",
         kind: "个人站点 / 内容系统",
         stack: ["Astro", "TypeScript", "CSS"],
-        highlights: ["双语结构和统一内容数据层", "移动端导航与项目区块可持续扩展", "适合继续接入 RSS、案例页和部署流水线"],
+        highlights: ["双语结构和统一内容数据层", "博客 RSS 与日常动态实时聚合", "基于 Vercel ISR 保持内容新鲜度"],
         outcome: "把个人展示、内容分发和后续扩展的基础设施放在同一个项目里。"
       },
       {
@@ -259,57 +262,20 @@ const copy: Record<LocaleCode, SiteCopy> = {
         href: "https://git.biss.click/biss/opencv-learning",
         source: "Gitea",
         sourceLabel: "自建实例",
-        kind: "代码托管 / 基础设施",
-        stack: ["Gitea", "Git", "CI/CD"],
-        highlights: ["没有什么特色，只是记录学习罢了"],
-        outcome: "让项目托管不只依赖单一平台，同时也保留更灵活的自主管理能力。"
+        kind: "学习记录 / 计算机视觉",
+        stack: ["OpenCV", "Python", "计算机视觉"],
+        highlights: ["记录 OpenCV 实践练习", "将实验代码与学习笔记放在一起"],
+        outcome: "沉淀计算机视觉学习过程，方便以后检索与复用。"
       }
     ],
-    samplePosts: [
-      {
-        title: "怎么让页面“感觉上”比实际更快",
-        summary: "从结构、反馈和渐进呈现的角度，拆解感知性能为什么会直接影响体验。",
-        href: "#",
-        publishedAt: "2026-04-12",
-        tag: "性能"
-      },
-      {
-        title: "重做个人技术栈之后，我保留了什么",
-        summary: "为什么我更偏向简单架构、哪些灵活性值得保留、哪些复杂度其实没必要。",
-        href: "#",
-        publishedAt: "2026-03-26",
-        tag: "架构"
-      },
-      {
-        title: "怎样让技术写作对未来的自己更有用",
-        summary: "一个轻量的记录方式，帮助我把日常实现细节变成长期可查阅的知识。",
-        href: "#",
-        publishedAt: "2026-03-10",
-        tag: "写作"
-      },
-      {
-        title: "个人主页上到底该放什么",
-        summary: "用一个更实用的标准去判断什么该立刻展示，什么该通过链接展开，什么应该删掉。",
-        href: "#",
-        publishedAt: "2026-02-19",
-        tag: "个人网站"
-      },
-      {
-        title: "可预测的界面系统为什么很有价值",
-        summary: "一致性不是让所有东西都长一样，而是让人更愿意相信下一步会发生什么。",
-        href: "#",
-        publishedAt: "2026-01-29",
-        tag: "设计系统"
-      }
-    ]
   },
   en: {
     site: {
-      name: "Your Name",
-      title: "Builder, developer, and writer",
+      name: "Biss",
+      title: "AI User & Builder",
       description:
-        "I build products shaped by structure, performance, and thoughtful communication, then turn the work into durable writing.",
-      location: "Shanghai / Remote",
+        "I explore AI, build useful products, and turn what I learn into durable notes and writing.",
+      location: "Shanxi / Remote",
       email: "bishsh2006@outlook.com",
       contacts: [
         {
@@ -331,7 +297,7 @@ const copy: Record<LocaleCode, SiteCopy> = {
           icon: "fa-brands fa-git-alt"
         }
       ],
-      intro: "I build products, write code, and keep notes along the way.",
+      intro: "I am currently learning new skills and building things with AI.",
       longBio:
         "I care most about the stretch where strategy truly meets execution. In practice that means clarifying product direction, building resilient frontend systems, and documenting the reasoning so both the team and future me can move faster with more confidence.",
       principles: [
@@ -373,7 +339,7 @@ const copy: Record<LocaleCode, SiteCopy> = {
       projectsNote: "",
       dailyEyebrow: "Daily notes",
       dailyTitle: "Recent lighter updates",
-      dailyNote: "Small thoughts, fragments, and field notes, refreshed through ISR.",
+      dailyNote: "Small thoughts, fragments, and notes from everyday life.",
       blogEyebrow: "From the blog",
       blogTitle: "Recent writing"
     },
@@ -401,11 +367,13 @@ const copy: Record<LocaleCode, SiteCopy> = {
     },
     blog: {
       title: "Writing and notes",
-      lead: "Notes on engineering, product work, and day-to-day thinking."
+      lead: "Notes on engineering, product work, and day-to-day thinking.",
+      emptyText: "The blog feed is temporarily unavailable. Please try again later or visit blog.biss.click."
     },
     daily: {
       title: "Daily notes",
-      lead: "Lighter, more immediate updates."
+      lead: "Lighter, more immediate updates.",
+      emptyText: "Daily notes are temporarily unavailable. Please try again later."
     },
     skills: [
       "Frontend Engineering",
@@ -446,112 +414,37 @@ const copy: Record<LocaleCode, SiteCopy> = {
     ],
     projects: [
       {
-        title: "Personal Basecamp",
+        title: "This Website",
         description:
           "A personal homepage and publishing basecamp that connects profile, projects, writing, and lighter daily updates through one coherent front door.",
-        href: "#",
+        href: "https://github.com/bishshi/www",
         source: "GitHub",
         sourceLabel: "Public repo",
         kind: "Personal site / content system",
         stack: ["Astro", "TypeScript", "CSS"],
         highlights: [
           "Shared content model across bilingual pages",
-          "Expandable homepage sections for projects, notes, and feeds",
-          "A clean base for RSS, case studies, and deployment workflows"
+          "Live aggregation of blog RSS and daily notes",
+          "Fresh content delivery through Vercel ISR"
         ],
         outcome: "Brings personal presentation, content distribution, and future expansion into one maintainable project."
       },
       {
-        title: "Forge Mirror",
+        title: "OpenCV Learning Notes",
         description:
-          "A code-hosting setup and workflow for keeping personal projects across GitHub and a self-hosted Gitea instance without losing control of history or deployment paths.",
-        href: "#",
+          "Notes, examples, and experiments from my ongoing OpenCV learning journey.",
+        href: "https://git.biss.click/biss/opencv-learning",
         source: "Gitea",
         sourceLabel: "Self-hosted",
-        kind: "Code hosting / infrastructure",
-        stack: ["Gitea", "Git", "CI/CD"],
+        kind: "Learning notes / Computer vision",
+        stack: ["OpenCV", "Python", "Computer Vision"],
         highlights: [
-          "Separates public showcase repos from self-managed infrastructure",
-          "Preserves full git history and mirroring flexibility",
-          "Leaves room for custom automation and self-deployment"
+          "Documents practical OpenCV exercises",
+          "Keeps experiments and learning notes together"
         ],
-        outcome: "Avoids depending on a single platform while keeping repository management flexible."
-      },
-      {
-        title: "Studio Notes",
-        description:
-          "A Markdown-first writing space for product thinking, engineering notes, and long-term publishing experiments.",
-        href: "#",
-        source: "GitHub",
-        sourceLabel: "Public repo",
-        kind: "Writing system / knowledge base",
-        stack: ["Markdown", "RSS", "SEO"],
-        highlights: [
-          "Unifies essays, notes, and reference material in one flow",
-          "Fits naturally with feeds and personal-site distribution",
-          "Optimized for retrieval and long-term maintenance"
-        ],
-        outcome: "Turns active work into public writing that stays searchable and useful over time."
-      },
-      {
-        title: "Ops Console",
-        description:
-          "An internal-facing admin experiment for checking deployment state, content workflow, and recurring operations work.",
-        href: "#",
-        source: "Gitea",
-        sourceLabel: "Self-hosted",
-        kind: "Internal tool / workflow",
-        stack: ["Next.js", "APIs", "Automation"],
-        highlights: [
-          "Better suited to continuous iteration on a self-hosted forge",
-          "Focused on internal leverage rather than public presentation",
-          "Can integrate closely with self-managed services"
-        ],
-        outcome: "Makes internal operations and content workflows easier to understand and reuse."
+        outcome: "Builds a reusable record of progress while learning computer vision."
       }
     ],
-    samplePosts: [
-      {
-        title: "Designing pages that feel faster than they are",
-        summary:
-          "A practical look at how structure, feedback, and progressive disclosure shape perceived performance.",
-        href: "#",
-        publishedAt: "2026-04-12",
-        tag: "Performance"
-      },
-      {
-        title: "What I kept after rebuilding my personal stack",
-        summary:
-          "Why I leaned toward a simpler architecture, what flexibility still mattered, and what complexity was not worth it.",
-        href: "#",
-        publishedAt: "2026-03-26",
-        tag: "Architecture"
-      },
-      {
-        title: "Making technical writing more useful for future me",
-        summary:
-          "A lightweight note-taking approach that turns daily implementation details into knowledge worth keeping.",
-        href: "#",
-        publishedAt: "2026-03-10",
-        tag: "Writing"
-      },
-      {
-        title: "What actually belongs on a personal homepage",
-        summary:
-          "A practical way to decide what should be immediate, what should be linked, and what should be removed entirely.",
-        href: "#",
-        publishedAt: "2026-02-19",
-        tag: "Personal Site"
-      },
-      {
-        title: "The quiet value of predictable interface systems",
-        summary:
-          "Consistency is not about uniformity. It is about helping people trust what comes next.",
-        href: "#",
-        publishedAt: "2026-01-29",
-        tag: "Design Systems"
-      }
-    ]
   }
 };
 

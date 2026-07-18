@@ -1,4 +1,4 @@
-import { getSiteCopy, type LocaleCode, type PostCard } from "../data/site";
+import type { LocaleCode, PostCard } from "../data/site";
 
 const FEED_URL = "https://blog.biss.click/rss.xml";
 
@@ -95,7 +95,7 @@ function parseFeed(xml: string): PostCard[] {
   return [...parseRssItems(xml), ...parseAtomEntries(xml)];
 }
 
-export async function getRecentPosts(locale: LocaleCode): Promise<PostCard[]> {
+export async function getRecentPosts(_locale: LocaleCode): Promise<PostCard[]> {
   try {
     const response = await fetch(FEED_URL, {
       headers: {
@@ -114,8 +114,8 @@ export async function getRecentPosts(locale: LocaleCode): Promise<PostCard[]> {
       return posts;
     }
   } catch (error) {
-    console.warn("Falling back to sample posts because the blog feed could not be parsed.", error);
+    console.warn("Blog posts are unavailable because the feed could not be loaded or parsed.", error);
   }
 
-  return getSiteCopy(locale).samplePosts;
+  return [];
 }
