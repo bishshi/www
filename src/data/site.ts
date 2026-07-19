@@ -65,6 +65,8 @@ export type SiteCopy = {
     stayConnected: string;
     pages: string;
     contact: string;
+    serviceStatus: string;
+    serviceStatusAria: string;
     recentWritingNote: string;
   };
   home: {
@@ -177,6 +179,8 @@ const copy: Record<LocaleCode, SiteCopy> = {
       stayConnected: "保持联系",
       pages: "页面",
       contact: "联系方式",
+      serviceStatus: "服务状态",
+      serviceStatusAria: "在新标签页查看服务状态",
       recentWritingNote: ""
     },
     home: {
@@ -326,6 +330,8 @@ const copy: Record<LocaleCode, SiteCopy> = {
       stayConnected: "Stay connected",
       pages: "Pages",
       contact: "Contact",
+      serviceStatus: "Service status",
+      serviceStatusAria: "View service status in a new tab",
       recentWritingNote: ""
     },
     home: {

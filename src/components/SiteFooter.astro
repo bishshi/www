@@ -40,6 +40,17 @@ const site = copy.site;
         ))}
       </div>
       <p class="footer-copy">{site.location}</p>
+      <a
+        class="status-link"
+        href="https://status.biss.click/status/dashboard"
+        target="_blank"
+        rel="noreferrer noopener"
+        aria-label={copy.common.serviceStatusAria}
+      >
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>{copy.common.serviceStatus}</span>
+        <span aria-hidden="true">↗</span>
+      </a>
     </div>
   </div>
 </footer>
