@@ -1,0 +1,10 @@
+---
+export const prerender = false;
+
+import ExplorePage from "../../components/pages/ExplorePage.astro";
+import { DAILY_CACHE_CONTROL } from "../../lib/cache";
+
+Astro.response.headers.set("Cache-Control", DAILY_CACHE_CONTROL);
+---
+
+<ExplorePage locale="en" />

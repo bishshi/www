@@ -6,7 +6,12 @@ export const pagePaths = {
   about: "about",
   daily: "daily",
   projects: "projects",
-  blog: "blog"
+  blog: "blog",
+  explore: "explore",
+  topics: "topics",
+  archive: "archive",
+  now: "now",
+  uses: "uses"
 } as const;
 
 export type PageKey = keyof typeof pagePaths;

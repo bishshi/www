@@ -1,0 +1,12 @@
+---
+export const prerender = false;
+
+import ContentCollectionPage from "../../../components/pages/ContentCollectionPage.astro";
+import { getContentIndex, getItemYear } from "../../../lib/content-index";
+
+const year = Astro.params.year ?? "";
+const items = (await getContentIndex("en")).filter((item) => getItemYear(item) === year);
+if (!items.length) Astro.response.status = 404;
+---
+
+<ContentCollectionPage locale="en" page="archive" title={`${year} archive`} lead="A time index of writing and daily notes. Every item opens the original source." items={items} />

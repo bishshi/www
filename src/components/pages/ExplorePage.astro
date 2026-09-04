@@ -1,0 +1,114 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { getSiteCopy, type LocaleCode } from "../../data/site";
+import { getContentIndex, getItemYear, getTopics, topicSlug } from "../../lib/content-index";
+import { formatDate } from "../../lib/format";
+
+type Props = { locale: LocaleCode };
+
+const { locale } = Astro.props;
+const copy = getSiteCopy(locale);
+const items = await getContentIndex(locale);
+const topics = getTopics(items);
+const years = [...new Set(items.map(getItemYear).filter(Boolean))].sort((left, right) => right.localeCompare(left));
+const labels = locale === "zh-cn"
+  ? { title: "探索内容", lead: "从博客与日常动态中按关键词、主题或年份找到想看的内容。所有结果都会打开原始内容。", search: "搜索标题、摘要或标签", allTopics: "全部主题", allYears: "全部年份", results: "条索引", empty: "没有匹配的索引内容。试试更短的关键词，或清除筛选条件。", blog: "博客", daily: "日常", source: "原文" }
+  : { title: "Explore", lead: "Find writing and daily notes by keyword, topic, or year. Every result opens the original source.", search: "Search titles, summaries, or tags", allTopics: "All topics", allYears: "All years", results: "indexed items", empty: "No indexed content matches that search. Try a shorter term or clear the filters.", blog: "Blog", daily: "Daily", source: "Source" };
+---
+
+<MainLayout title={`${copy.site.name} | ${labels.title}`} description={labels.lead} locale={locale} page="explore">
+  <main class="page-shell">
+    <section class="page-intro">
+      <p class="eyebrow">Index / {items.length}</p>
+      <h1>{labels.title}</h1>
+      <p class="page-lead">{labels.lead}</p>
+    </section>
+
+    <section class="explore-controls" aria-label={labels.title}>
+      <label class="search-field">
+        <span>{labels.search}</span>
+        <input type="search" placeholder={labels.search} autocomplete="off" data-search />
+      </label>
+      <label class="filter-field">
+        <span>{locale === "zh-cn" ? "主题" : "Topic"}</span>
+        <select data-topic>
+          <option value="">{labels.allTopics}</option>
+          {topics.map((topic) => <option value={topic.slug}>{topic.label}</option>)}
+        </select>
+      </label>
+      <label class="filter-field">
+        <span>{locale === "zh-cn" ? "年份" : "Year"}</span>
+        <select data-year>
+          <option value="">{labels.allYears}</option>
+          {years.map((year) => <option value={year}>{year}</option>)}
+        </select>
+      </label>
+    </section>
+
+    <section class="index-directory" aria-label={locale === "zh-cn" ? "按主题与年份浏览" : "Browse by topic and year"}>
+      <div>
+        <p>{locale === "zh-cn" ? "主题" : "Topics"}</p>
+        <div class="topic-list">
+          {topics.map((topic) => <a href={locale === "zh-cn" ? `/topics/${topic.slug}` : `/en/topics/${topic.slug}`}>{topic.label}</a>)}
+        </div>
+      </div>
+      <div>
+        <p>{locale === "zh-cn" ? "年份" : "Years"}</p>
+        <div class="topic-list">
+          {years.map((year) => <a href={locale === "zh-cn" ? `/archive/${year}` : `/en/archive/${year}`}>{year}</a>)}
+        </div>
+      </div>
+    </section>
+
+    <p class="index-count" aria-live="polite"><strong data-count>{items.length}</strong> {labels.results}</p>
+    <section class="index-list" data-results>
+      {items.map((item) => (
+        <article class="index-card" data-item data-searchable={`${item.title} ${item.excerpt} ${item.tags.join(" ")}`.toLowerCase()} data-topic={item.tags.map(topicSlug).join(" ")} data-year={getItemYear(item)}>
+          <p class="index-meta"><span>{item.source === "blog" ? labels.blog : labels.daily}</span><time datetime={item.publishedAt}>{formatDate(item.publishedAt, locale)}</time></p>
+          <h2><a href={item.href} target="_blank" rel="noreferrer noopener">{item.title}</a></h2>
+          <p>{item.excerpt}</p>
+          <div class="index-footer">
+            <div class="topic-list">
+              {item.tags.map((tag) => <a href={locale === "zh-cn" ? `/topics/${topicSlug(tag)}` : `/en/topics/${topicSlug(tag)}`}>{tag}</a>)}
+            </div>
+            <a class="source-link" href={item.href} target="_blank" rel="noreferrer noopener">{labels.source}</a>
+          </div>
+        </article>
+      ))}
+    </section>
+    <p class="empty-state explore-empty" hidden data-empty>{labels.empty}</p>
+  </main>
+</MainLayout>
+
+<script is:inline>
+  const normalize = (value) => value.trim().toLowerCase();
+  const search = document.querySelector("[data-search]");
+  const topic = document.querySelector("[data-topic]");
+  const year = document.querySelector("[data-year]");
+  const cards = [...document.querySelectorAll("[data-item]")];
+  const count = document.querySelector("[data-count]");
+  const empty = document.querySelector("[data-empty]");
+
+  const filter = () => {
+    const query = normalize(search?.value || "");
+    const selectedTopic = topic?.value || "";
+    const selectedYear = year?.value || "";
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const matches = (!query || card.dataset.searchable.includes(query))
+        && (!selectedTopic || card.dataset.topic.split(" ").includes(selectedTopic))
+        && (!selectedYear || card.dataset.year === selectedYear);
+      card.hidden = !matches;
+      if (matches) visible += 1;
+    });
+
+    if (count) count.textContent = String(visible);
+    if (empty) empty.hidden = visible !== 0;
+  };
+
+  [search, topic, year].forEach((control) => {
+    control?.addEventListener("input", filter);
+    control?.addEventListener("change", filter);
+  });
+</script>

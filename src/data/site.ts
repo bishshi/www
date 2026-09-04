@@ -1,7 +1,7 @@
 ﻿export type LocaleCode = "zh-cn" | "en";
 
 export type QuickLink = {
-  key: "home" | "about" | "daily" | "projects" | "blog";
+  key: "home" | "about" | "daily" | "projects" | "blog" | "explore" | "now" | "uses";
   label: string;
 };
 
@@ -164,7 +164,10 @@ const copy: Record<LocaleCode, SiteCopy> = {
       { key: "about", label: "个人主页" },
       { key: "daily", label: "日常" },
       { key: "projects", label: "精选项目" },
-      { key: "blog", label: "博客" }
+      { key: "blog", label: "博客" },
+      { key: "explore", label: "探索" },
+      { key: "now", label: "现在" },
+      { key: "uses", label: "工具" }
     ],
     common: {
       homeLabel: "个人主页",
@@ -315,7 +318,10 @@ const copy: Record<LocaleCode, SiteCopy> = {
       { key: "about", label: "About" },
       { key: "daily", label: "Daily" },
       { key: "projects", label: "Projects" },
-      { key: "blog", label: "Blog" }
+      { key: "blog", label: "Blog" },
+      { key: "explore", label: "Explore" },
+      { key: "now", label: "Now" },
+      { key: "uses", label: "Uses" }
     ],
     common: {
       homeLabel: "Personal homepage",

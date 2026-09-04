@@ -9,6 +9,8 @@ type Props = {
 
 const { locale, page } = Astro.props;
 const currentPath = Astro.url.pathname;
+const zhSwitchUrl = locale === "zh-cn" ? currentPath : currentPath.replace(/^\/en(?=\/|$)/, "") || "/";
+const enSwitchUrl = locale === "en" ? currentPath : `/en${currentPath === "/" ? "/" : currentPath}`;
 const copy = getSiteCopy(locale);
 const site = copy.site;
 ---
@@ -48,10 +50,10 @@ const site = copy.site;
       </nav>
 
       <div class="locale-switcher" aria-label="Language switcher">
-        <a class:list={["locale-link", locale === "zh-cn" && "is-active"]} href={getPageUrl("zh-cn", page)}>
+        <a class:list={["locale-link", locale === "zh-cn" && "is-active"]} href={zhSwitchUrl}>
           中文
         </a>
-        <a class:list={["locale-link", locale === "en" && "is-active"]} href={getPageUrl("en", page)}>
+        <a class:list={["locale-link", locale === "en" && "is-active"]} href={enSwitchUrl}>
           EN
         </a>
       </div>

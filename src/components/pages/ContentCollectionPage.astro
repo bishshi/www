@@ -1,0 +1,33 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { getSiteCopy, type LocaleCode } from "../../data/site";
+import type { ContentIndexItem } from "../../lib/content-index";
+import { formatDate } from "../../lib/format";
+
+type Props = { locale: LocaleCode; title: string; lead: string; items: ContentIndexItem[]; page: "topics" | "archive" };
+const { locale, title, lead, items, page } = Astro.props;
+const copy = getSiteCopy(locale);
+const labels = locale === "zh-cn" ? { blog: "博客", daily: "日常", source: "查看原文", empty: "这个索引暂时没有内容。" } : { blog: "Blog", daily: "Daily", source: "Open source", empty: "There is no indexed content here yet." };
+---
+
+<MainLayout title={`${copy.site.name} | ${title}`} description={lead} locale={locale} page={page}>
+  <main class="page-shell">
+    <section class="page-intro">
+      <p class="eyebrow">Index / {items.length}</p>
+      <h1>{title}</h1>
+      <p class="page-lead">{lead}</p>
+    </section>
+    {items.length > 0 ? (
+      <section class="index-list">
+        {items.map((item) => (
+          <article class="index-card">
+            <p class="index-meta"><span>{item.source === "blog" ? labels.blog : labels.daily}</span><time datetime={item.publishedAt}>{formatDate(item.publishedAt, locale)}</time></p>
+            <h2><a href={item.href} target="_blank" rel="noreferrer noopener">{item.title}</a></h2>
+            <p>{item.excerpt}</p>
+            <a class="source-link" href={item.href} target="_blank" rel="noreferrer noopener">{labels.source}</a>
+          </article>
+        ))}
+      </section>
+    ) : <p class="empty-state empty-state--page">{labels.empty}</p>}
+  </main>
+</MainLayout>

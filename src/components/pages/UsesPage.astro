@@ -1,0 +1,38 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { getSiteCopy, type LocaleCode } from "../../data/site";
+import { getUsesCopy } from "../../data/uses";
+
+type Props = { locale: LocaleCode };
+const { locale } = Astro.props;
+const copy = getSiteCopy(locale);
+const uses = getUsesCopy(locale);
+---
+
+<MainLayout title={`${copy.site.name} | ${uses.title}`} description={uses.lead} locale={locale} page="uses">
+  <main class="page-shell">
+    <section class="page-intro">
+      <p class="eyebrow">Reference shelf</p>
+      <h1>{uses.title}</h1>
+      <p class="page-lead">{uses.lead}</p>
+    </section>
+    <section class="uses-shelf">
+      {uses.groups.map((group) => (
+        <article class="uses-group">
+          <div>
+            <p class="eyebrow">{group.title}</p>
+            <p class="section-copy">{group.description}</p>
+          </div>
+          <ul>
+            {group.items.map((item) => (
+              <li>
+                {item.href ? <a href={item.href} target="_blank" rel="noreferrer noopener">{item.name}</a> : <strong>{item.name}</strong>}
+                <span>{item.note}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </section>
+  </main>
+</MainLayout>

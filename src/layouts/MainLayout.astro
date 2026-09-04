@@ -2,7 +2,7 @@
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { getSiteCopy, type LocaleCode } from "../data/site";
-import { getPageUrl, type PageKey } from "../lib/i18n";
+import type { PageKey } from "../lib/i18n";
 
 type Props = {
   title?: string;
@@ -20,9 +20,12 @@ const {
 
 const siteCopy = getSiteCopy(locale).site;
 const siteUrl = Astro.site ?? new URL("https://www.biss.click");
-const canonicalUrl = new URL(getPageUrl(locale, page), siteUrl);
-const zhUrl = new URL(getPageUrl("zh-cn", page), siteUrl);
-const enUrl = new URL(getPageUrl("en", page), siteUrl);
+const currentPath = Astro.url.pathname;
+const zhPath = locale === "zh-cn" ? currentPath : currentPath.replace(/^\/en(?=\/|$)/, "") || "/";
+const enPath = locale === "en" ? currentPath : `/en${currentPath === "/" ? "/" : currentPath}`;
+const canonicalUrl = new URL(currentPath, siteUrl);
+const zhUrl = new URL(zhPath, siteUrl);
+const enUrl = new URL(enPath, siteUrl);
 const socialImageUrl = new URL("/og-image.png", siteUrl);
 const language = locale === "zh-cn" ? "zh-CN" : "en";
 const ogLocale = locale === "zh-cn" ? "zh_CN" : "en_US";

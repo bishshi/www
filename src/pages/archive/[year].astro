@@ -1,0 +1,12 @@
+---
+export const prerender = false;
+
+import ContentCollectionPage from "../../components/pages/ContentCollectionPage.astro";
+import { getContentIndex, getItemYear } from "../../lib/content-index";
+
+const year = Astro.params.year ?? "";
+const items = (await getContentIndex("zh-cn")).filter((item) => getItemYear(item) === year);
+if (!items.length) Astro.response.status = 404;
+---
+
+<ContentCollectionPage locale="zh-cn" page="archive" title={`${year} 年归档`} lead="来自博客与日常动态的时间索引。点击任一条目可打开原始内容。" items={items} />

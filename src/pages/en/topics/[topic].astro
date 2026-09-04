@@ -1,0 +1,13 @@
+---
+export const prerender = false;
+
+import ContentCollectionPage from "../../../components/pages/ContentCollectionPage.astro";
+import { getContentIndex, topicSlug } from "../../../lib/content-index";
+
+const topic = Astro.params.topic ?? "";
+const items = (await getContentIndex("en")).filter((item) => item.tags.some((tag) => topicSlug(tag) === topic));
+const label = items.flatMap((item) => item.tags).find((tag) => topicSlug(tag) === topic) ?? topic;
+if (!items.length) Astro.response.status = 404;
+---
+
+<ContentCollectionPage locale="en" page="topics" title={`Topic: ${label}`} lead="Indexed entries from the blog and daily notes. Every item opens the original source." items={items} />

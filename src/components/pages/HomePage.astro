@@ -45,6 +45,9 @@ const getDailySnippet = (value: string) => {
       <aside class="hero-card">
         <p class="card-label">{locale === "zh-cn" ? "当前状态" : "Now"}</p>
         <p>{site.intro}</p>
+        <a class="hero-now-link" href={locale === "zh-cn" ? "/now" : "/en/now"}>
+          {locale === "zh-cn" ? "查看现在在做什么" : "See what I am working on"}
+        </a>
         <ul class="meta-list">
           <li>
             <span>Location</span>
@@ -226,6 +229,17 @@ const getDailySnippet = (value: string) => {
       ) : (
         <p class="empty-state">{copy.blog.emptyText}</p>
       )}
+    </section>
+
+    <section class="panel panel--explore">
+      <div class="section-heading">
+        <p class="eyebrow">Index</p>
+        <h2>{locale === "zh-cn" ? "从一个主题开始" : "Start with a topic"}</h2>
+        <p class="section-note">{locale === "zh-cn" ? "博客与日常保留在各自的原始站点；这里帮助你跨来源找到内容。" : "Writing and daily notes remain at their sources; this index helps you find them across both."}</p>
+      </div>
+      <div class="explore-callout">
+        <a href={locale === "zh-cn" ? "/explore" : "/en/explore"}>{locale === "zh-cn" ? "搜索、按主题浏览或查看年份归档" : "Search, browse by topic, or open a year archive"}</a>
+      </div>
     </section>
   </main>
 </MainLayout>

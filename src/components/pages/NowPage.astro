@@ -1,0 +1,30 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import { getSiteCopy, type LocaleCode } from "../../data/site";
+import { getNowCopy } from "../../data/now";
+
+type Props = { locale: LocaleCode };
+const { locale } = Astro.props;
+const copy = getSiteCopy(locale);
+const now = getNowCopy(locale);
+---
+
+<MainLayout title={`${copy.site.name} | ${now.title}`} description={now.lead} locale={locale} page="now">
+  <main class="page-shell">
+    <section class="page-intro now-intro">
+      <p class="eyebrow">Now / {now.updatedAt}</p>
+      <h1>{now.title}</h1>
+      <p class="page-lead">{now.lead}</p>
+    </section>
+    <section class="now-log">
+      {now.entries.map((entry) => (
+        <article class="now-entry">
+          <p class:list={["now-period", entry.state === "next" && "is-next"]}>{entry.period}</p>
+          <h2>{entry.title}</h2>
+          <p>{entry.detail}</p>
+        </article>
+      ))}
+    </section>
+    <p class="updated-note">{now.updatedLabel}: <time>{now.updatedAt}</time></p>
+  </main>
+</MainLayout>

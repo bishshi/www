@@ -8,7 +8,10 @@ const routePairs = [
   { zh: "/about/", en: "/en/about/" },
   { zh: "/daily/", en: "/en/daily/" },
   { zh: "/projects/", en: "/en/projects/" },
-  { zh: "/blog/", en: "/en/blog/" }
+  { zh: "/blog/", en: "/en/blog/" },
+  { zh: "/explore/", en: "/en/explore/" },
+  { zh: "/now/", en: "/en/now/" },
+  { zh: "/uses/", en: "/en/uses/" }
 ];
 
 function absoluteUrl(path: string) {
