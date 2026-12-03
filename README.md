@@ -2,10 +2,12 @@
 
 A bilingual personal homepage for Biss, built with Astro and Tailwind CSS.
 
+Use Node.js 26.x for development and Vercel builds. The version tested locally is pinned in `.nvmrc`.
+
 ## Commands
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
