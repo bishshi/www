@@ -7,8 +7,8 @@ Use Node.js 26.x for development and Vercel builds. The version tested locally i
 ## Commands
 
 ```bash
-npm ci
-npm run dev
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
 ## Project Structure
